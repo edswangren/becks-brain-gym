@@ -8,6 +8,10 @@ import { teks47Templates } from './strand-3/teks-4.7'
 import { teks48Templates } from './strand-3/teks-4.8'
 import { teks49Templates } from './strand-4/teks-4.9'
 import { teks410Templates } from './strand-5/teks-4.10'
+import { coreNumberTemplates } from './core/number'
+import { coreMultiplyTemplates } from './core/multiply'
+import { coreFractionTemplates } from './core/fractions'
+import { coreMeasureDataTemplates } from './core/measure-data'
 
 // All Grade 4 template files are wired here. Content agents fill the arrays; this file should not need edits.
 const allTemplates: ProblemTemplate[] = [
@@ -20,6 +24,11 @@ const allTemplates: ProblemTemplate[] = [
   ...teks48Templates,
   ...teks49Templates,
   ...teks410Templates,
+  // Core skills (Grade 3 foundations, src/data/core-skills.ts)
+  ...coreNumberTemplates,
+  ...coreMultiplyTemplates,
+  ...coreFractionTemplates,
+  ...coreMeasureDataTemplates,
 ]
 
 const byTeks = new Map<string, ProblemTemplate[]>()

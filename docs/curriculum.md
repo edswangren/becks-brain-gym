@@ -6,9 +6,43 @@ Researched 2026-12-09. Re-verify each school year: pacing dates shift, and Texas
 
 - 19 TAC §111.6 (adopted 2012, still in effect): https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-111-6
 - Every student expectation (4.2A–4.10E) is in `src/data/teks-catalog.ts`. 4.1 process standards run through all items and are not tested on their own.
-- Readiness standards (most heavily tested): 4.2B, 4.2G, 4.3D, 4.3E, 4.4A, 4.4H, 4.5A, 4.5B, 4.5D, 4.6D, 4.7C, 4.8C, 4.9A. Every other standard is supporting.
+- Readiness standards (most heavily tested): 4.2B, 4.2G, 4.3D, 4.3E, 4.4A, 4.4H, 4.5A, 4.5B, 4.5D, 4.6D, 4.7C, 4.8C, 4.9A. Every other standard is supporting. The catalog flags these with `readiness: true`; the topic list shows them as "★ Big lift", and the next-move ladder ranks them just after what's in class now.
 - Not state-tested (still taught): 4.5C, 4.7A, 4.7B, 4.10C, 4.10D.
 - Assessed curriculum: https://tea2.tea.texas.gov/data-reports/staar/sst-4-math-assessed-curriculum.pdf
+
+## Core skills (Grade 3 foundations)
+
+Source: 19 TAC §111.5 (Grade 3 math TEKS): https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-111-5. Codes were checked against it.
+
+Why these 17: Beck is behind, so the app quietly rebuilds the Grade 3 skills that the Grade 4 readiness standards stand on. 14 of them power a readiness standard directly; the other three (3.2D, 3.4B, 3.3F) power the supporting standards for comparing, rounding, and equivalent fractions that the readiness ones lean on. The live list, with descriptions, is `src/data/core-skills.ts` (`CORE_STRAND_ID = 0`); `powers` is the Grade 4 codes each one supports. Codes are progress keys, so never rename a shipped one.
+
+| Code | Title (kid-facing) | Powers (Grade 4) |
+|---|---|---|
+| 3.4F | Times tables | 4.4B, 4.4C, 4.4D, 4.4E, 4.4F, 4.4H, 4.5B, 4.5D, 4.8B |
+| 3.4A | Add & subtract to 1,000 | 4.4A, 4.4G, 4.5A, 4.7C, 4.7E, 4.8C, 4.9B, 4.10B, 4.10D |
+| 3.2A | Place value | 4.2A, 4.2B, 4.4B |
+| 3.2D | Compare numbers | 4.2C, 4.2F |
+| 3.4B | Round to 10 & 100 | 4.2D, 4.4G |
+| 3.3A | Name the fraction | 4.3A, 4.3C, 4.3G, 4.2G, 4.2H, 4.7A |
+| 3.3D | Build with unit fractions | 4.3A, 4.3B, 4.3E |
+| 3.3F | Equal fractions | 4.3C, 4.3F |
+| 3.3H | Which fraction is bigger? | 4.3D, 4.3F |
+| 3.4G | 2-digit × 1-digit | 4.4C, 4.4D, 4.4H |
+| 3.4K | Times & divide stories | 4.4E, 4.4H, 4.5A, 4.8C |
+| 3.4C | Count money | 4.2E, 4.8C, 4.10B, 4.10D |
+| 3.6C | Area | 4.4C, 4.5C, 4.5D |
+| 3.7B | Perimeter | 4.5C, 4.5D |
+| 3.7C | Time math | 4.8C |
+| 3.8B | Read graphs | 4.9A, 4.9B |
+| 3.6A | Shape attributes | 4.6A, 4.6C, 4.6D |
+
+How the app uses them:
+- Core Strength station (`#/core`): every core skill at Warm-Up and Workout (no Beast Mode), sorted so skills that power the class's current module come first. The class-now card lists those as "Build your base".
+- Stretch reps (`src/data/stretch.ts`): a Warm-Up set on a Grade 4 code opens with 1–3 reps drawn from the core skills that power it: 3 when the code is new or Warm-Up accuracy is under 60%, 2 under 80%, else 1. Weaker core skills are drawn more often. Each stretch rep is recorded under its core code, not the set's code.
+- Next move (`src/data/next-step.ts`): the finish-screen ladder is core Warm-Up → core Workout → Grade 4 Warm-Up → Workout → Beast Mode. 8+ of 10 steps up; a core skill that's done goes to the Grade 4 code it powers that's in class now, then readiness, then coming up. 5 or fewer steps down; from a Grade 4 Warm-Up, down means the weakest core skill under it.
+- Spot Me links a weak Grade 4 code to the core move under it.
+
+Labeling: Beck never sees "3rd grade", "Grade 3", "review", or a 3.x code. The feature is "Core Strength", the skills are "Core" moves, and the UI shows a "Core" chip where a TEKS code would go. All of that copy lives in `brand.core`.
 
 ## Leander ISD pacing, 2026–27 (Bridges in Mathematics, Grade 4)
 

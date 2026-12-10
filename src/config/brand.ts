@@ -117,7 +117,7 @@ export const brand = {
     ],
     rough: [
       'Tough workout! That’s how muscles grow.',
-      'Heavy set today. Try Warm-Up and build back up!',
+      'Heavy set today. Build back up one rep at a time!',
       'Every champ has hard days. Roll with it!',
       'Shake it off, Beck. The next set is yours.',
     ],
@@ -243,6 +243,40 @@ export const brand = {
     footnote: 'Estimated from the Leander ISD calendar',
     badgeNow: 'In class now',
     badgeNext: 'Coming up',
+  },
+
+  /**
+   * Core Strength: the foundation skills (src/data/core-skills.ts) every Grade 4 move is built on, plus
+   * stretch reps, the "next move" ladder, and the readiness badge. Never call it "3rd grade" or "review".
+   */
+  core: {
+    station: 'Core Strength',
+    stationSub: 'The moves every lift is built on',
+    intro: 'Strong core, strong lifts. Every 4th-grade move stands on these.',
+    /** Chip shown in place of a TEKS code for core skills. */
+    chip: 'Core',
+    powers: 'Powers up:',
+    badgeClassNow: 'Helps in class now',
+    /** Class-now card: core skills that power the current module. */
+    classNowLabel: 'Build your base:',
+    /** Shown next to "Rep 1 of 10" on a Warm-Up set's opening core reps. */
+    stretchChip: 'Stretch',
+    stretchChipLabel: 'Stretch rep: a core move to get loose',
+    /** Topic badge for readiness standards (the ones STAAR tests most). */
+    bigLift: '★ Big lift',
+    bigLiftLabel: 'Big lift: this one shows up a lot on STAAR',
+    /** End-of-set "next move" card. */
+    nextTitle: 'Next move',
+    nextUp: (level: string) => `Step up to ${level}`,
+    nextUpSub: 'You crushed that. Add some weight!',
+    nextDown: (level: string) => `Try ${level}`,
+    nextDownSub: 'Lighter weight, perfect form. Then build back up.',
+    nextCore: (title: string) => `Core move: ${title}`,
+    nextCoreSub: 'Strengthen the base under this lift.',
+    nextApply: (title: string) => `Use it: ${title}`,
+    nextApplySub: 'Your core is ready. Put it to work!',
+    /** Spot Me: link from a weak 4th-grade move to the core skill under it. */
+    spotCore: (title: string) => `Core move: ${title}`,
   },
 }
 

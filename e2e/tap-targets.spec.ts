@@ -1,11 +1,12 @@
 /** Phone only (playwright.config.ts): primary controls are at least 44x44 CSS px (WCAG 2.5.5 / Apple HIG). */
 import type { Locator, Page } from '@playwright/test'
-import { test, expect, go, answer, clearStorageOnLoad, nextButton, settle, TOTAL_REPS } from './fixtures'
+import { test, expect, go, answer, clearStorageOnLoad, noStretch, nextButton, settle, TOTAL_REPS } from './fixtures'
 
 const MIN = 44
 
 test.beforeEach(async ({ page }) => {
   await clearStorageOnLoad(page)
+  await noStretch(page)
 })
 
 async function expectTappable(targets: Locator, what: string) {

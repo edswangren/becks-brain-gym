@@ -8,6 +8,7 @@ import {
   choiceButtons,
   choiceTexts,
   clearStorageOnLoad,
+  noStretch,
   currentProblem,
   feedbackStatus,
   nextButton,
@@ -22,6 +23,7 @@ const MONEY = '/practice/4.10B?d=easy'
 
 test.beforeEach(async ({ page }) => {
   await clearStorageOnLoad(page)
+  await noStretch(page)
 })
 
 test('multiple choice: wrong answer reveals the right choice, right answer celebrates', async ({ page }) => {

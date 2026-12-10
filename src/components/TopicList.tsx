@@ -64,9 +64,17 @@ export default function TopicList() {
                 {std.code}
               </span>
               <span className="flex-1 min-w-0">
-                {badge && (
-                  <span className={`inline-block mb-1 rounded-full px-2 py-0.5 text-xs font-bold ${badge.className}`}>
-                    {badge.label}
+                {(std.readiness || badge) && (
+                  <span className="flex flex-wrap gap-1.5 mb-1">
+                    {std.readiness && (
+                      <span className="rounded-full px-2 py-0.5 text-xs font-bold bg-ink text-white">
+                        <span aria-hidden="true">{brand.core.bigLift}</span>
+                        <span className="sr-only">{brand.core.bigLiftLabel}</span>
+                      </span>
+                    )}
+                    {badge && (
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${badge.className}`}>{badge.label}</span>
+                    )}
                   </span>
                 )}
                 <span className="block font-bold leading-snug">{std.title}</span>

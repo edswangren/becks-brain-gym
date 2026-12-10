@@ -4,6 +4,8 @@ import { brand } from '../config/brand'
 interface Props {
   value: Difficulty
   onChange: (d: Difficulty) => void
+  /** Levels to offer (default all three). Core skills have Warm-Up and Workout only. */
+  levels?: readonly Difficulty[]
 }
 
 /** How many plates are on the bar for each level. */
@@ -32,14 +34,15 @@ function PlatesIcon({ count }: { count: number }) {
   )
 }
 
-export default function DifficultySelector({ value, onChange }: Props) {
+export default function DifficultySelector({ value, onChange, levels: only }: Props) {
+  const shown = only ? levels.filter((l) => only.includes(l.key)) : levels
   return (
     <div
       role="group"
       aria-label={brand.ui.difficultyGroupLabel}
-      className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-surface-muted w-full sm:w-auto"
+      className={`grid ${shown.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-1 p-1 rounded-2xl bg-surface-muted w-full sm:w-auto`}
     >
-      {levels.map((l) => {
+      {shown.map((l) => {
         const active = value === l.key
         return (
           <button

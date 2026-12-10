@@ -22,7 +22,9 @@ npx playwright install chromium webkit        # once per machine, if browsers ar
 
 ## Learning model
 
-Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per template, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the Leander ISD pacing (Bridges units, estimated dates) so Beck can warm up on what his class is doing.
+Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per code, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the Leander ISD pacing (Bridges units, estimated dates) so Beck can warm up on what his class is doing.
+
+Beck is behind, so "Core Strength" (`#/core`) quietly rebuilds 17 Grade 3 skills ("Core" moves, Warm-Up and Workout only) that feed the Grade 4 readiness standards. Warm-Up sets on a Grade 4 code open with 1–3 stretch reps from the core moves under it, and the finish screen's "Next move" climbs core → Grade 4 Warm-Up → Workout → Beast Mode, or drops back to the weakest core move. Details: `docs/curriculum.md`.
 
 ## Where to change things
 
@@ -30,17 +32,20 @@ Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized prob
 - Colors: CSS tokens in `:root` of `src/index.css`; Tailwind utilities come from them (`bg-brand-primary`, `text-strand-3-ink`). Strand classes are mapped in `src/config/strand-styles.ts`.
 - Mascot: Volt, an original comic-book kid hero, `src/components/Mascot.tsx`, colored by `--mascot-*` tokens. `public/favicon.svg` is a hand-copied head with hardcoded colors; update both together.
 - Templates: `src/templates/strand-N/teks-4.X.ts`, each exporting `teks4XTemplates`, all wired in `src/templates/registry.ts`. Figures come from `src/utils/svg*.ts`.
-- Catalog: `src/data/teks-catalog.ts`. Pacing calendar: `src/data/pacing.ts`.
-- Curriculum facts (TEKS source, readiness standards, STAAR item formats and reference sheet, where the pacing dates came from): `docs/curriculum.md`. Read it before writing problems or changing pacing.
+- Catalog: `src/data/teks-catalog.ts` (`readiness: true` marks the "★ Big lift" standards). Pacing calendar: `src/data/pacing.ts`.
+- Core skills: `src/data/core-skills.ts` (codes, titles, and the Grade 4 codes each `powers`); templates in `src/templates/core/`, wired in the same registry. Stretch reps: `src/data/stretch.ts`. Next move: `src/data/next-step.ts`.
+- Curriculum facts (TEKS source, readiness standards, core skills, STAAR item formats and reference sheet, where the pacing dates came from): `docs/curriculum.md`. Read it before writing problems or changing pacing.
 
 ## Gotchas
 
-- localStorage: every key goes through `storageKey()` and gets the `bbg-` prefix (`bbg-progress`, `bbg-sessions`). Renaming a key, changing the prefix, or changing a stored shape without a migration in the store's `load()` wipes Beck's progress. The stores carry `version: 1`; bump it and migrate. Progress is keyed by TEKS code and weak spots by template `id`, so renaming either orphans history.
+- localStorage: every key goes through `storageKey()` and gets the `bbg-` prefix (`bbg-progress`, `bbg-sessions`). Renaming a key, changing the prefix, or changing a stored shape without a migration in the store's `load()` wipes Beck's progress. The stores carry `version: 1`; bump it and migrate. Progress and weak spots are keyed by code (Grade 4 or core), so renaming one orphans history.
+- Weak spots hold codes, not template ids. Despite its name, `Mistake.templateId` stores the missed rep's code; `getWeakSpots` counts `session.reps` per code and falls back to `mistakes` for older sessions. Stretch reps are recorded under their core code (`recordReps`, `reps`), not the set's code.
+- Core codes (3.x) use strand `CORE_STRAND_ID` (0) and must never be shown to Beck as "3.x" or called "3rd grade", "Grade 3", or "review". The UI shows a "Core" chip instead (`brand.core.chip`).
 - Dates: everything in `pacing.ts` is a pure function of a `today: Date` argument and compares local `YYYY-MM-DD` strings. Never read the clock there. Components read it once (`useState(() => new Date())`) and pass it down. Unit tests build fixed dates (`new Date(2026, 11, 9, 12)`); E2E pins the browser clock with Playwright's `page.clock`. `pacing.test.ts` hardcodes the current school year's dates, so it changes with the calendar.
 - GitHub Pages: the site lives under `/becks-brain-gym/`, so `vite.config.ts` has `base: '/becks-brain-gym/'`; it must match the repo name. The app uses `createHashRouter` on purpose. Pages has no SPA fallback, so `BrowserRouter` deep links would 404. Links use router paths (`/practice/4.2A`); never hardcode the base path.
 - Tailwind v4 only sees literal class names. Build them from a lookup like `strand-styles.ts`, not `` `bg-strand-${id}` ``.
 - `npm run build` runs `tsc -b` with `noUnusedLocals`; an unused import fails the build (and CI) even when tests pass.
-- Unit tests are only `src/**/*.test.{ts,tsx}` (the `test.include` in `vite.config.ts`). Playwright specs live in `e2e/`. E2E builds its own bundle with `--mode test` into `dist-e2e/` and serves it on port 4317 (`E2E_PORT=4337 npm run e2e` if another session holds it). In that mode only, `PracticeSession` exposes the answer as `data-test-*` attributes and deals templates round-robin instead of at random. Keep both behind `import.meta.env.MODE === 'test'`.
+- Unit tests are only `src/**/*.test.{ts,tsx}` (the `test.include` in `vite.config.ts`). Playwright specs live in `e2e/`. E2E builds its own bundle with `--mode test` into `dist-e2e/` and serves it on port 4317 (`E2E_PORT=4337 npm run e2e` if another session holds it). In that mode only, `PracticeSession` exposes the answer as `data-test-*` attributes, deals templates round-robin instead of at random, and skips stretch reps when a spec calls `noStretch(page)` (e2e/fixtures.ts). Keep all three behind `import.meta.env.MODE === 'test'`.
 
 ## Testing
 

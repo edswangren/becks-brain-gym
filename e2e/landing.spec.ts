@@ -27,7 +27,7 @@ test('class-now card on 2026-12-09 shows Add, Subtract & Measure, up next Angles
   await expect(card.getByText('Estimated from the Leander ISD calendar')).toBeVisible()
 
   // Quick starts: 3 shown, the rest behind "Show N more" (Unit 4 has 13 standards).
-  const quick = card.getByRole('link')
+  const quick = card.locator('#class-now-list').getByRole('link')
   await expect(quick).toHaveCount(3)
   await card.getByRole('button', { name: 'Show 10 more' }).click()
   await expect(quick).toHaveCount(13)

@@ -2,6 +2,7 @@ import type { Difficulty } from '../templates/types'
 import { storageKey } from '../config/brand'
 
 export interface Mistake {
+  /** Despite the name, the TEKS or core-skill code of the missed rep (weak spots group by it). */
   templateId: string
   userAnswer: string
   correctAnswer: string
@@ -17,6 +18,11 @@ export interface Session {
   mistakes: Mistake[]
   /** Per rep (index = rep number - 1): true if the hint was opened before answering. Absent on older sessions. */
   hintsUsed?: boolean[]
+  /**
+   * Per rep: the code it practiced and whether it was right. A Warm-Up set's stretch reps carry a core-skill
+   * code (e.g. '3.4F'); the rest carry `teksCode`. Absent on older sessions, where every rep was `teksCode`.
+   */
+  reps?: { code: string; correct: boolean }[]
 }
 
 interface SessionStore {

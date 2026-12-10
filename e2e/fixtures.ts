@@ -142,6 +142,14 @@ export async function clearStorageOnLoad(page: Page) {
   })
 }
 
+/**
+ * Turn off stretch reps (core warm-up reps at the start of a Warm-Up set) for specs that rely on a
+ * standard's own formats, e.g. "4.4D Warm-Up is all typed". Test build only; see generateProblems.
+ */
+export async function noStretch(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('e2e-no-stretch', '1'))
+}
+
 /** Width checks: the page never scrolls sideways, and every figure fits inside the viewport. */
 export async function expectNoHorizontalOverflow(page: Page, context = '') {
   const { scrollWidth, innerWidth } = await page.evaluate(() => ({

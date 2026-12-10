@@ -25,6 +25,8 @@ async function playSet(page: Page, route: string, wrong: number[]) {
 }
 
 test('workout log, spot me, landing, and station badges populate after a set and survive reload', async ({ page }) => {
+  // A first Warm-Up set opens with 3 stretch reps on 4.4D's core skills (3.4F, 3.4G): reps 1-3 count toward
+  // those, reps 4-10 toward 4.4D. Missing 1-4 is 3 core misses and 1 of 7 on 4.4D; the set score is still 6/10.
   await playSet(page, '/practice/4.4D?d=easy', [1, 2, 3, 4])
   await expect(page.getByText('6/10', { exact: true })).toBeVisible()
   await expectNoHorizontalOverflow(page, 'on session complete')
@@ -40,12 +42,17 @@ test('workout log, spot me, landing, and station badges populate after a set and
 
   await nav.getByRole('link', { name: 'Spot Me' }).click()
   const spot = page.getByRole('listitem').filter({ hasText: '4.4D' })
-  await expect(spot).toContainText('Missed 4 of 10')
+  await expect(spot).toContainText('Missed 1 of 7')
   await expect(spot.getByRole('link', { name: 'Practice' })).toHaveAttribute('href', '#/practice/4.4D')
+  await expect(spot.getByRole('link', { name: /^Core move:/ })).toHaveAttribute('href', /#\/practice\/3\.4[FG]$/)
+  // The missed stretch reps show up as core skills, which link straight to their practice.
+  const coreSpots = page.getByRole('listitem').filter({ hasText: 'Core' }).filter({ hasNotText: '4.4D' })
+  await expect(coreSpots.first()).toBeVisible()
+  await expect(coreSpots.first().getByRole('link', { name: 'Practice' })).toHaveAttribute('href', /#\/practice\/3\.4[FG]$/)
   await expectNoHorizontalOverflow(page, 'on spot me')
 
   await page.reload()
-  await expect(page.getByRole('listitem').filter({ hasText: '4.4D' })).toContainText('Missed 4 of 10')
+  await expect(page.getByRole('listitem').filter({ hasText: '4.4D' })).toContainText('Missed 1 of 7')
 
   await nav.getByRole('link', { name: 'Gym' }).click()
   await expect(page.getByText('1 workout done')).toBeVisible()
@@ -55,7 +62,7 @@ test('workout log, spot me, landing, and station badges populate after a set and
   await expect(page.getByText('1 of 23 moves practiced')).toBeVisible()
 
   await go(page, '/strand/1')
-  await expect(page.locator('a[href="#/practice/4.4D"]')).toContainText('60%')
+  await expect(page.locator('a[href="#/practice/4.4D"]')).toContainText('86%')
 
   // A second, better set: the log lists newest first and the PR updates.
   await playSet(page, '/practice/4.4D?d=easy', [])

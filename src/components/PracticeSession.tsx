@@ -7,7 +7,7 @@ import FeedbackBanner from './FeedbackBanner'
 import DifficultySelector from './DifficultySelector'
 import { getTemplatesForTeks, hasTemplates } from '../templates/registry'
 import { checkAnswer } from '../templates/validator'
-import { recordSession, getProgress } from '../store/progress'
+import { recordSession, recordReps, getProgress, getAccuracy } from '../store/progress'
 import { saveSession, type Mistake } from '../store/sessions'
 import { getStandardByCode, getStrandForCode } from '../data/teks-catalog'
 import type { Difficulty, GeneratedProblem } from '../templates/types'
@@ -18,21 +18,43 @@ import BackLink from './BackLink'
 import Mascot from './Mascot'
 import { choiceLabel } from '../utils/choices'
 import { parseDifficulty } from '../utils/difficulty'
+import { CORE_STRAND_ID, isCoreCode } from '../data/core-skills'
+import { planStretch } from '../data/stretch'
+import { nextStep } from '../data/next-step'
+import NextStepCard from './NextStepCard'
 
 const TOTAL_PROBLEMS = 10
 
-/** A generated problem plus the id of the template that made it. */
-type SessionProblem = GeneratedProblem & { templateId: string }
+/** Core skills have Warm-Up and Workout levels only. */
+const CORE_LEVELS: readonly Difficulty[] = ['easy', 'medium']
 
+/** A generated problem plus the template that made it and the code it practices (a core skill on stretch reps). */
+type SessionProblem = GeneratedProblem & { templateId: string; code: string; stretch: boolean }
+
+const hasLevel = (code: string, d: Difficulty) => getTemplatesForTeks(code, d).length > 0
+
+/** A set of 10: a Warm-Up set on a Grade 4 standard opens with stretch reps from its core skills (src/data/stretch.ts). */
 function generateProblems(teksCode: string, difficulty: Difficulty): SessionProblem[] {
   const templates = getTemplatesForTeks(teksCode, difficulty)
   if (templates.length === 0) return []
-  // E2E build only: deal templates in registry order so the first N reps cover all N templates once
-  // (e2e/practice-all.spec.ts relies on it). Values inside each template stay random.
-  const roundRobin = import.meta.env.MODE === 'test'
+  // E2E build only: deal templates in registry order so a set's first N own reps cover all N templates
+  // once (e2e/practice-all.spec.ts relies on it), and let specs about answer mechanics opt out of
+  // stretch reps (noStretch in e2e/fixtures.ts). Values inside each template stay random.
+  const testBuild = import.meta.env.MODE === 'test'
+  const roundRobin = testBuild
+  const noStretch = testBuild && localStorage.getItem('e2e-no-stretch') === '1'
+  const stretch = noStretch ? [] : planStretch(teksCode, difficulty, {
+    easyStats: getProgress(teksCode)?.byDifficulty.easy,
+    accuracyOf: getAccuracy,
+    hasEasy: (c) => hasLevel(c, 'easy'),
+  })
   return Array.from({ length: TOTAL_PROBLEMS }, (_, i) => {
-    const template = roundRobin ? templates[i % templates.length] : templates[Math.floor(Math.random() * templates.length)]
-    return { ...template.generate(), templateId: template.id }
+    const isStretch = i < stretch.length
+    const code = isStretch ? stretch[i] : teksCode
+    const pool = isStretch ? getTemplatesForTeks(code, 'easy') : templates
+    const n = isStretch ? i : i - stretch.length
+    const template = roundRobin ? pool[n % pool.length] : pool[Math.floor(Math.random() * pool.length)]
+    return { ...template.generate(), templateId: template.id, code, stretch: isStretch }
   })
 }
 
@@ -85,6 +107,8 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
   const [results, setResults] = useState<boolean[]>([])
   const [priorBest, setPriorBest] = useState(0)
   const mistakesRef = useRef<Mistake[]>([])
+  const repsRef = useRef<{ code: string; correct: boolean }[]>([])
+  const [today] = useState(() => new Date())
   const hintsRef = useRef<boolean[]>([])
   const savedRef = useRef(false)
 
@@ -104,8 +128,22 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
   useEffect(() => {
     if (finished && !savedRef.current) {
       savedRef.current = true
-      recordSession(teksCode, difficulty, TOTAL_PROBLEMS, score)
+      // The standard's own stats count only its own reps; stretch reps count toward their core skills.
+      const reps = repsRef.current
+      const tally = new Map<string, { n: number; right: number }>()
+      for (const r of reps) {
+        const t = tally.get(r.code) ?? { n: 0, right: 0 }
+        t.n++
+        if (r.correct) t.right++
+        tally.set(r.code, t)
+      }
+      const own = tally.get(teksCode) ?? { n: 0, right: 0 }
+      recordSession(teksCode, difficulty, own.n, own.right, score)
+      for (const [code, t] of tally) {
+        if (code !== teksCode) recordReps(code, 'easy', t.n, t.right)
+      }
       saveSession({
+        reps,
         teksCode,
         difficulty,
         totalProblems: TOTAL_PROBLEMS,
@@ -124,15 +162,16 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
         setScore((s) => s + 1)
       } else {
         mistakesRef.current.push({
-          templateId: teksCode,
+          templateId: current.code,
           userAnswer: answer,
           correctAnswer: current.correctAnswer,
         })
       }
+      repsRef.current.push({ code: current.code, correct })
       setResults((r) => [...r, correct])
       setFeedback({ correct, userAnswer: answer })
     },
-    [current, feedback, teksCode]
+    [current, feedback]
   )
 
   const handleHintShown = useCallback(() => {
@@ -157,17 +196,20 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
     setFinished(false)
     setResults([])
     mistakesRef.current = []
+    repsRef.current = []
     hintsRef.current = []
     savedRef.current = false
     setSessionKey((k) => k + 1)
   }, [])
 
+  const isCore = isCoreCode(teksCode)
   const strand = getStrandForCode(teksCode)
-  const backTo = strand ? `/strand/${strand.id}` : '/'
-  const backLabel = strand ? brand.ui.backToStation : brand.ui.navHome
+  const backTo = isCore ? '/core' : strand ? `/strand/${strand.id}` : '/'
+  const backLabel = isCore || strand ? brand.ui.backToStation : brand.ui.navHome
+  const levels = isCore ? CORE_LEVELS : undefined
   const codeChip = (
-    <span className={`font-sans font-bold text-sm rounded-lg px-2 py-1 tabular-nums ${strand ? getStrandStyle(strand.id).plate : 'bg-surface-muted text-ink'}`}>
-      {teksCode}
+    <span className={`font-sans font-bold text-sm rounded-lg px-2 py-1 tabular-nums ${isCore ? getStrandStyle(CORE_STRAND_ID).plate : strand ? getStrandStyle(strand.id).plate : 'bg-surface-muted text-ink'}`}>
+      {isCore ? brand.core.chip : teksCode}
     </span>
   )
 
@@ -190,7 +232,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
         <BackLink to={backTo}>{backLabel}</BackLink>
         <div className="text-center py-10 grid gap-5 justify-items-center">
           <p className="text-ink-muted">{brand.ui.noProblemsAtDifficulty}</p>
-          <DifficultySelector value={difficulty} onChange={onDifficultyChange} />
+          <DifficultySelector value={difficulty} onChange={onDifficultyChange} levels={levels} />
         </div>
       </div>
     )
@@ -205,6 +247,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
     const pct = (score / TOTAL_PROBLEMS) * 100
     const newPr = score > 0 && score > priorBest
     const best = Math.max(score, priorBest)
+    const step = nextStep({ code: teksCode, difficulty, score, total: TOTAL_PROBLEMS, today, hasLevel, accuracyOf: getAccuracy })
 
     return (
       <div>
@@ -229,6 +272,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
           </p>
           <p className="text-xl font-bold mt-4 text-balance">{msg}</p>
           {!newPr && best > 0 && <p className="text-ink-muted mt-1">{brand.ui.prLabel(best, TOTAL_PROBLEMS)}</p>}
+          {step && <NextStepCard step={step} teksCode={teksCode} />}
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <button
               type="button"
@@ -281,12 +325,20 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
           {codeChip}
           <span>{standard?.title ?? `${brand.ui.teksLabel} ${teksCode}`}</span>
         </h1>
-        <DifficultySelector value={difficulty} onChange={onDifficultyChange} />
+        <DifficultySelector value={difficulty} onChange={onDifficultyChange} levels={levels} />
       </div>
 
       <div ref={repTopRef} className="mb-3 scroll-mt-3">
         <div className="flex items-center justify-between gap-2 mb-2 min-h-8">
-          <p className="font-bold" aria-live="polite">{brand.ui.repProgress(currentIndex + 1, TOTAL_PROBLEMS)}</p>
+          <p className="font-bold flex items-center gap-2" aria-live="polite">
+            <span>{brand.ui.repProgress(currentIndex + 1, TOTAL_PROBLEMS)}</span>
+            {current.stretch && (
+              <span className={`rounded-full px-2.5 py-0.5 text-sm ${getStrandStyle(CORE_STRAND_ID).plate}`}>
+                <span aria-hidden="true">{brand.core.stretchChip}</span>
+                <span className="sr-only">{brand.core.stretchChipLabel}</span>
+              </span>
+            )}
+          </p>
           {streak >= 3 && (
             <span key={streak} className="anim-pop-in text-sm font-bold rounded-full bg-brand-accent text-brand-on-accent px-3 py-1">
               {brand.ui.onFire(streak)}

@@ -11,6 +11,7 @@ import { defineConfig, devices } from '@playwright/test'
  *
  * Set E2E_PORT to run beside another session that already holds the default port.
  */
+// E2E_PORT lets parallel worktrees run E2E at the same time.
 const PORT = Number(process.env.E2E_PORT ?? 4317)
 const BASE_URL = `http://localhost:${PORT}/becks-brain-gym/`
 

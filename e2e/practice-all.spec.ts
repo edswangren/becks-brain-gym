@@ -8,10 +8,12 @@
  */
 import { strands } from '../src/data/teks-catalog'
 import { getTemplatesForTeks } from '../src/templates/registry'
+import { coreSkills } from '../src/data/core-skills'
 import {
   test,
   expect,
   go,
+  noStretch,
   answer,
   answerBox,
   choiceGroup,
@@ -34,12 +36,18 @@ const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
  */
 const KNOWN_TEMPLATE_ISSUES: Record<string, string> = {}
 
-const codes = strands.flatMap((s) => s.standards.map((st) => st.code))
+/** Grade 4 standards plus core skills (Grade 3 foundations). */
+// Stretch reps (core reps opening a Warm-Up set) are covered by core.spec; here rep N is template N.
+test.beforeEach(async ({ page }) => {
+  await noStretch(page)
+})
+
+const codes = [...strands.flatMap((s) => s.standards.map((st) => st.code)), ...coreSkills.map((s) => s.code)]
 
 for (const code of codes) {
   for (const d of DIFFICULTIES) {
     const ids = getTemplatesForTeks(code, d).map((t) => t.id)
-    if (ids.length === 0) continue
+    if (ids.length === 0) continue // core skills have no Beast Mode
     test(`${code} ${d}: every template renders cleanly`, async ({ page }) => {
       await go(page, `/practice/${code}?d=${d}`)
       await expect(page.getByRole('group', { name: 'How heavy?' }).getByRole('button', { pressed: true })).toHaveCount(1)

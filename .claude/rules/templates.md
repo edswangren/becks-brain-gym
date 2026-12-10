@@ -12,9 +12,16 @@ paths:
 
 Fix the template, never the harness.
 
-- `teksCode` exists in `src/data/teks-catalog.ts`, and `strand` equals that code's strand id (4.2–4.4 → 1, 4.5 → 2, 4.6–4.8 → 3, 4.9 → 4, 4.10 → 5).
+- `teksCode` exists in `src/data/teks-catalog.ts`, and `strand` equals that code's strand id (4.2–4.4 → 1, 4.5 → 2, 4.6–4.8 → 3, 4.9 → 4, 4.10 → 5). Core codes are the exception (below).
 - Every code with templates has at least one `easy` template. Easy is the default level.
-- Ids are unique across the app. Weak spots are stored by template id, so don't rename shipped ids.
+- Ids are unique across the app. Progress and weak spots are keyed by code, not id, but don't rename shipped ids or codes anyway.
+
+## Core skills (Grade 3 foundations)
+
+- Codes and the Grade 4 codes each one `powers` are in `src/data/core-skills.ts`; sources in `docs/curriculum.md`.
+- Templates live in `src/templates/core/` (grouped by topic: `number.ts`, `multiply.ts`, `fractions.ts`, `measure-data.ts`) and use `strand: CORE_STRAND_ID` (0).
+- Easy and medium only; no `hard`. Each core skill needs at least 2 easy and 1 medium template (the "Core skills catalog" block in the harness checks this). Easy ones also serve as stretch reps at the start of Grade 4 Warm-Up sets, so they must stand alone.
+- Wording: write them like any other rep. Never say "3rd grade", "Grade 3", "review", "last year", or show a 3.x code in any text.
 - Every generated problem's `answerFormat` equals the template's `answerFormat`. Use the file's factory (`tpl(...)`, `T(...)`, `makeTemplate(...)`), which stamps it.
 - 50 generations each: no `NaN`, `undefined`, `null`, `Infinity`, or `[object Object]` in any text; `correctAnswer` and every `acceptableAnswers` entry pass `checkAnswer`; any `figureSvg` is well-formed XML.
 

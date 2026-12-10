@@ -1,7 +1,7 @@
 /** Accessibility smoke: no serious or critical axe violations (WCAG 2.x A/AA) on the main pages. */
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
-import { test, expect, go, answer, clearStorageOnLoad, nextButton, settle, TOTAL_REPS } from './fixtures'
+import { test, expect, go, answer, clearStorageOnLoad, noStretch, nextButton, settle, TOTAL_REPS } from './fixtures'
 
 async function expectNoSeriousViolations(page: Page, label: string) {
   // Mid-animation elements are semi-transparent, which reads as low contrast.
@@ -16,6 +16,7 @@ async function expectNoSeriousViolations(page: Page, label: string) {
 
 test.beforeEach(async ({ page }) => {
   await clearStorageOnLoad(page)
+  await noStretch(page)
   await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
 })
 

@@ -9,6 +9,7 @@ import { getStrandStyle } from '../config/strand-styles'
 import Mascot from './Mascot'
 import Plate from './Plate'
 import ClassNowCard from './ClassNowCard'
+import CoreStationCard from './CoreStationCard'
 
 /** Consecutive days (ending today or yesterday) with at least one finished set. */
 function dayStreak(sessions: Session[]): number {
@@ -67,6 +68,7 @@ export default function Landing() {
       <ClassNowCard today={today} />
 
       <h2 className="text-2xl mb-3">{brand.ui.stationsTitle}</h2>
+      <CoreStationCard />
       <ul className="grid gap-3 sm:grid-cols-2">
         {strands.map((s) => {
           const style = getStrandStyle(s.id)
