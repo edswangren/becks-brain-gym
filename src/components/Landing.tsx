@@ -6,7 +6,7 @@ import { getAllProgress } from '../store/progress'
 import { getSessions, type Session } from '../store/sessions'
 import { brand, pick } from '../config/brand'
 import { getStrandStyle } from '../config/strand-styles'
-import Dillo from './Dillo'
+import Mascot from './Mascot'
 import Plate from './Plate'
 import ClassNowCard from './ClassNowCard'
 
@@ -34,11 +34,13 @@ export default function Landing() {
   return (
     <div>
       <section className="on-primary relative bg-brand-primary text-brand-on-primary rounded-3xl px-5 pt-6 pb-5 sm:px-8 sm:pt-8 mb-5 overflow-hidden">
-        {/* yellow floor stripe the mascot stands on */}
+        {/* gold floor stripe the mascot stands on */}
         <div className="absolute inset-x-0 bottom-0 h-3 bg-brand-accent" aria-hidden="true" />
+        {/* comic-book halftone dots behind the hero */}
+        <div className="halftone absolute inset-y-0 right-0 w-3/4" aria-hidden="true" />
         <div className="relative grid grid-cols-[1fr_auto] gap-x-3 sm:items-end">
           <h1 className="col-start-1 row-start-1 self-center text-[2rem] leading-[1.05] sm:text-5xl text-balance">{greeting}</h1>
-          <Dillo
+          <Mascot
             motion="lift"
             className="col-start-2 row-start-1 w-28 -mr-2 self-end sm:row-span-2 sm:w-48 sm:-mb-2"
           />

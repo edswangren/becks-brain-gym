@@ -75,7 +75,7 @@ for (const code of codes) {
         const hintBtn = page.getByRole('button', { name: 'Need a spot?' })
         if (await hintBtn.count()) {
           await hintBtn.click()
-          const hint = page.getByText('Dillo spots you:').locator('..')
+          const hint = page.getByText('Volt spots you:').locator('..')
           await expect(hint).toBeVisible()
           if (!known) expect(await hint.innerText(), `hint text ${ctx}`).not.toMatch(BROKEN_TEXT)
         }

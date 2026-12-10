@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { brand } from '../config/brand'
-import Dillo from './Dillo'
+import Mascot from './Mascot'
 
 function DumbbellIcon() {
   return (
@@ -54,7 +54,7 @@ export default function Layout() {
         <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 h-16 flex items-center gap-4">
           <Link to="/" aria-label={brand.ui.homeLinkLabel} className="flex items-center gap-2.5 rounded-lg min-h-11 -ml-1 pl-1 pr-2">
             <span className="w-11 h-11 rounded-full bg-surface-card grid place-items-center shrink-0 overflow-hidden">
-              <Dillo variant="head" className="w-10 h-10 translate-x-0.5" />
+              <Mascot variant="head" className="w-10 h-10 translate-x-0.5" />
             </span>
             <span className="font-display text-2xl leading-none tracking-wide">{brand.siteName}</span>
           </Link>

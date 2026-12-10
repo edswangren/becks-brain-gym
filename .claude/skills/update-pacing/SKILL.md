@@ -19,7 +19,7 @@ The district pacing guide is behind a login, so the parent is the best source. A
 - About when did it start, and is anything known about what's next?
 - For a new year: the first and last days, the break dates, and any teacher newsletter dates.
 
-One quick search for the public Round Rock ISD academic calendar is fine for first and last days and breaks. Don't launch a broad research effort. Don't put teacher names or other private details in the repo; "per class newsletter" is enough as a source note.
+One quick search for the public Leander ISD academic calendar (https://www.leanderisd.org/calendar) is fine for first and last days and breaks. Don't launch a broad research effort. Don't put teacher names or other private details in the repo; "per class newsletter" is enough as a source note.
 
 ## A. The class is ahead or behind (same school year)
 

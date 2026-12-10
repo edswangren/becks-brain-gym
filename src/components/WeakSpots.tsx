@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { getWeakSpots } from '../store/weakspots'
 import { getStandardByCode } from '../data/teks-catalog'
 import { brand } from '../config/brand'
-import Dillo from './Dillo'
+import Mascot from './Mascot'
 
 export default function WeakSpots() {
   const spots = getWeakSpots(10)
@@ -14,7 +14,7 @@ export default function WeakSpots() {
 
       {spots.length === 0 ? (
         <div className="text-center py-10">
-          <Dillo className="w-32 mx-auto mb-4" />
+          <Mascot className="w-32 mx-auto mb-4" />
           <p className="text-lg font-bold">{brand.ui.weakSpotsEmpty}</p>
           <p className="text-ink-muted mt-1">{brand.ui.weakSpotsEmptySub}</p>
         </div>

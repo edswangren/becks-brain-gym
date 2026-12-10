@@ -200,11 +200,11 @@ function b410ProfitTable(): GeneratedProblem {
     ...costs.map((c): [string, string] => [`Cost: ${c.name.toLowerCase()}`, formatMoney(c.amt)]),
   ]
   return {
-    questionText: 'The Armadillo Club held a bake sale. The table shows what they sold and what they spent. What was their profit?',
+    questionText: 'The Titan Club held a bake sale. The table shows what they sold and what they spent. What was their profit?',
     correctAnswer: formatMoney(profit),
     answerFormat: 'money',
     figureSvg: frequencyTable({
-      title: 'Armadillo Club Bake Sale',
+      title: 'Titan Club Bake Sale',
       headers: ['Item', 'Amount'],
       rows,
       ariaLabel: 'Table of bake sale items sold and costs',

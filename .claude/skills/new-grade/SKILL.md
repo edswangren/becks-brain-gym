@@ -22,7 +22,7 @@ This is a multi-phase project. Run it in plan mode, and settle the design with t
 
    Confirm every student expectation from the source.
 2. Find the readiness standards, the assessed curriculum, and the test format for that year. Texas replaces STAAR with the SST starting in 2027–28, so check the current TEA pages.
-3. Get the RRISD grade 5 pacing (Bluebonnet Learning modules). Ask the parent first; see `/update-pacing`.
+3. Get the Leander ISD grade 5 pacing (Amplify Desmos Math goes district-wide in 2027–28; see `docs/curriculum.md`). Ask the parent first; see `/update-pacing`.
 4. Read the sibling app's in-progress multi-grade pattern in `../tx-teks-tutoring` (Max's app, grades 6 and 7):
    - `src/data/teks-catalog.ts`: the `Grade` type, `SUPPORTED_GRADES`, `grade` on each strand, `getStrand(grade, id)`, `getStrandsByGrade`, `getGradeForCode`, `parseGrade`
    - `src/templates/registry.ts`: imports from `grade-6/` and `grade-7/`, and `hasTemplatesForGrade`

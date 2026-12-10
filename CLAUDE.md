@@ -1,8 +1,8 @@
 # Beck's Brain Gym
 
-4th-grade Texas TEKS math practice for Beckham ("Beck") at Anderson Mill Elementary (Round Rock ISD). Sibling of Max's app in `../tx-teks-tutoring`.
+4th-grade Texas TEKS math practice for Beckham ("Beck") at River Place Elementary (Leander ISD). Sibling of Max's app in `../tx-teks-tutoring`.
 
-The repo is public. The only personal details allowed in code, copy, commits, or docs are the ones already approved: first name and nickname (Beckham, Beck), school (Anderson Mill Elementary, Round Rock ISD), mascot (Armadillos), and colors (blue and yellow). No last name, teacher names, photos, addresses, real scores, or other details the parent mentions in chat.
+The repo is public. The only personal details allowed in code, copy, commits, or docs are the ones already approved: first name and nickname (Beckham, Beck), school (River Place Elementary, Leander ISD), mascot (Titans), and colors (navy and silver). No last name, teacher names, photos, addresses, real scores, or other details the parent mentions in chat.
 
 ## Commands
 
@@ -22,13 +22,13 @@ npx playwright install chromium webkit        # once per machine, if browsers ar
 
 ## Learning model
 
-Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per template, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the RRISD pacing calendar so Beck can warm up on what his class is doing.
+Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per template, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the Leander ISD pacing (Bridges units, estimated dates) so Beck can warm up on what his class is doing.
 
 ## Where to change things
 
 - Kid-facing copy: `src/config/brand.ts` only. Components read strings from `brand`, including the pacing card copy and per-module blurbs.
 - Colors: CSS tokens in `:root` of `src/index.css`; Tailwind utilities come from them (`bg-brand-primary`, `text-strand-3-ink`). Strand classes are mapped in `src/config/strand-styles.ts`.
-- Mascot: Dillo, `src/components/Dillo.tsx`, colored by `--dillo-*` tokens. `public/favicon.svg` is a hand-copied head with hardcoded colors; update both together.
+- Mascot: Volt, an original comic-book kid hero, `src/components/Mascot.tsx`, colored by `--mascot-*` tokens. `public/favicon.svg` is a hand-copied head with hardcoded colors; update both together.
 - Templates: `src/templates/strand-N/teks-4.X.ts`, each exporting `teks4XTemplates`, all wired in `src/templates/registry.ts`. Figures come from `src/utils/svg*.ts`.
 - Catalog: `src/data/teks-catalog.ts`. Pacing calendar: `src/data/pacing.ts`.
 - Curriculum facts (TEKS source, readiness standards, STAAR item formats and reference sheet, where the pacing dates came from): `docs/curriculum.md`. Read it before writing problems or changing pacing.

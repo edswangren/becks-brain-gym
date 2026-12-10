@@ -387,7 +387,7 @@ function make48CScaleHard(): ProblemParts {
   ])
   let value = randInt(2, s.max - 1)
   if (value % s.labelStep === 0) value += 1
-  const pet = pick(['Dillo the armadillo', 'a puppy', 'a cat', 'a pet rabbit'])
+  const pet = pick(['a beagle', 'a puppy', 'a cat', 'a pet rabbit'])
   return {
     questionText: `The scale shows the weight of ${pet}. How many ounces is that?`,
     correctAnswer: fmtNum(value * 16),
@@ -478,7 +478,7 @@ function make48CTimeHard(): ProblemParts {
     const correct = fmtDuration(dur)
     const uniq = [...new Set(cands)].filter((c) => c !== correct).slice(0, 3)
     if (uniq.length < 3) continue
-    const act = pick(['the Armadillo Fun Run', 'the science fair', 'the chess tournament', 'field day'])
+    const act = pick(['the Titan Fun Run', 'the science fair', 'the chess tournament', 'field day'])
     const mc = multipleChoice(`${cap(act)} started at ${fmtTime(start)} and ended at ${fmtTime(end)}. How long did it last?`, correct, uniq)
     return {
       ...mc,
@@ -543,7 +543,7 @@ function make48CLengthHard(): ProblemParts {
     if (total % 100 !== 0) return make48CLengthHard()
     const meters = total / 100
     return {
-      questionText: `A ribbon is ${plural(meters, 'meter')} long. Ana cuts it into ${pieces} equal pieces for the Armadillo spirit banner. How many centimeters long is each piece?`,
+      questionText: `A ribbon is ${plural(meters, 'meter')} long. Ana cuts it into ${pieces} equal pieces for the Titans spirit banner. How many centimeters long is each piece?`,
       correctAnswer: fmtNum(per),
       hint: 'Change meters to centimeters, then share equally.',
       checkWork: `${meters} m = ${total} cm. ${total} ÷ ${pieces} = ${per} cm each.`,
@@ -646,7 +646,7 @@ function make48CMoneyHard(): ProblemParts {
   const total = n1 * p1 + n2 * p2
   const paid = total < 2000 ? 2000 : 5000
   return {
-    questionText: `For the Armadillos team party, ${name} buys ${n1} ${s1.items} for ${fmtMoney(p1)} each and ${n2} ${s2.items} for ${fmtMoney(p2)} each. ${name} pays with a ${fmtMoney(paid).replace('.00', '')} bill. How much change does ${name} get?`,
+    questionText: `For the Titans team party, ${name} buys ${n1} ${s1.items} for ${fmtMoney(p1)} each and ${n2} ${s2.items} for ${fmtMoney(p2)} each. ${name} pays with a ${fmtMoney(paid).replace('.00', '')} bill. How much change does ${name} get?`,
     correctAnswer: fmtMoney(paid - total),
     hint: 'Find the cost of each kind of item, add them, then subtract from the money paid.',
     checkWork: `${n1} × ${fmtMoney(p1)} = ${fmtMoney(n1 * p1)}. ${n2} × ${fmtMoney(p2)} = ${fmtMoney(n2 * p2)}. Total ${fmtMoney(total)}. ${fmtMoney(paid)} − ${fmtMoney(total)} = ${fmtMoney(paid - total)}.`,

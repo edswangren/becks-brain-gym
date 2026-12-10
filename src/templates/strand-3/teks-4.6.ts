@@ -202,7 +202,7 @@ function make46AEasy(): ProblemParts {
   }
 }
 
-const STREETS = ['Oak St', 'Elm St', 'Pecan St', 'Lamar Blvd', 'Congress Ave', 'Bluebonnet Ln', 'Cedar St', 'Mesquite Dr', 'Armadillo Way', 'Lake Dr']
+const STREETS = ['Oak St', 'Elm St', 'Pecan St', 'Lamar Blvd', 'Congress Ave', 'Bluebonnet Ln', 'Cedar St', 'Mesquite Dr', 'Titan Trail', 'Lake Dr']
 
 function streetMap(): ProblemParts {
   const [s1, s2, s3, s4] = sample(STREETS, 4)
@@ -586,7 +586,7 @@ const TRIS = ['right triangle', 'obtuse triangle', 'acute triangle']
 function make46DMediumRiddle(): ProblemParts {
   const r = pick(RIDDLES)
   const pool = (TRIS.includes(r.answer) ? [...TRIS, 'trapezoid', 'rectangle'] : QUADS).filter((n) => n !== r.answer && !r.alsoFits?.includes(n))
-  const mc = multipleChoice(`Dillo the armadillo is thinking of a shape. "${r.clue}" Which shape is Dillo thinking of?`, r.answer, sample(pool, Math.min(3, pool.length)))
+  const mc = multipleChoice(`Volt is thinking of a shape. "${r.clue}" Which shape is Volt thinking of?`, r.answer, sample(pool, Math.min(3, pool.length)))
   return {
     ...mc,
     hint: 'Check every clue against each choice. One clue may rule out a choice that fits the others.',

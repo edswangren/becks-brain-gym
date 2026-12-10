@@ -33,7 +33,7 @@ git log --oneline -5
 ```
 
 - The branch is `main`. This repo ships straight from `main`; there are no PRs.
-- Public repo check: skim the diff for anything beyond the approved details (first name and nickname, school, Armadillos, blue and yellow). That means last names, teacher names, real scores, and anything pasted from the parent's messages. Stop and ask if you find any.
+- Public repo check: skim the diff for anything beyond the approved details (first name and nickname, school, Titans, navy and silver). That means last names, teacher names, real scores, and anything pasted from the parent's messages. Stop and ask if you find any.
 - Nothing generated gets committed: `dist/`, `dist-e2e/`, `playwright-report/`, `test-results/`, `.claude/settings.local.json`, `CLAUDE.local.md`. `.gitignore` covers them; check that `git status` agrees.
 
 ## 2. Verify

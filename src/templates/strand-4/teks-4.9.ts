@@ -8,7 +8,7 @@ import { frequencyTable, stemAndLeaf } from '../../utils/svg'
 // TEKS 4.9 — Data analysis (strand 4)
 // 4.9A make frequency tables, dot plots, stem-and-leaf plots (readiness)
 // 4.9B solve one- and two-step problems with those displays
-// Data sets use whole numbers and fractions (lengths in eighths or fourths of an inch, like Bluebonnet Module 5).
+// Data sets use whole numbers and fractions (lengths in eighths or fourths of an inch, like the line plots in Bridges Units 4 and 6).
 
 function tpl(id: string, teksCode: string, title: string, difficulty: Difficulty, answerFormat: AnswerFormat, generate: () => GeneratedProblem): ProblemTemplate {
   return { id: `4.9-${id}`, teksCode, strand: 4, title, difficulty, answerFormat, generate }
@@ -50,7 +50,7 @@ const pl = (v: number, one: string, many: string) => `${v} ${v === 1 ? one : man
 
 const WHOLE_CONTEXTS: DotContext[] = [
   { title: 'Push-Ups in One Minute', axis: 'Number of push-ups', things: 'students', intro: 'how many push-ups each student did in one minute', den: 1, start: [5, 12], size: [5, 7], did: (v) => `did ${pl(v, 'push-up', 'push-ups')}` },
-  { title: 'Goals Scored', axis: 'Goals per game', things: 'games', intro: 'how many goals the Armadillos soccer team scored in each game', den: 1, start: [0, 1], size: [5, 6], did: (v) => `had ${pl(v, 'goal', 'goals')}` },
+  { title: 'Goals Scored', axis: 'Goals per game', things: 'games', intro: 'how many goals the Titans soccer team scored in each game', den: 1, start: [0, 1], size: [5, 6], did: (v) => `had ${pl(v, 'goal', 'goals')}` },
   { title: 'Books Read in November', axis: 'Number of books', things: 'students', intro: 'how many books each student read in November', den: 1, start: [0, 2], size: [5, 7], did: (v) => `read ${pl(v, 'book', 'books')}` },
   { title: 'Tacos Eaten at the Party', axis: 'Number of tacos', things: 'friends', intro: 'how many tacos each friend ate at a party', den: 1, start: [1, 2], size: [4, 6], did: (v) => `ate ${pl(v, 'taco', 'tacos')}` },
   { title: 'Laps Around the Track', axis: 'Number of laps', things: 'runners', intro: 'how many laps each runner finished', den: 1, start: [3, 8], size: [5, 7], did: (v) => `ran ${pl(v, 'lap', 'laps')}` },
@@ -164,7 +164,7 @@ const STEM_CONTEXTS: StemContext[] = [
   { intro: 'the scores on a math quiz game', title: 'Quiz Game Scores', things: 'scores', range: [52, 99] },
   { intro: 'how many jumping jacks each student did in one minute', title: 'Jumping Jacks', things: 'students', range: [21, 69] },
   { intro: 'the heights of bluebonnets in the school garden, in centimeters', title: 'Bluebonnet Heights (cm)', things: 'bluebonnets', range: [18, 49] },
-  { intro: 'the points the Armadillos basketball team scored in each game', title: 'Points per Game', things: 'games', range: [31, 68] },
+  { intro: 'the points the Titans basketball team scored in each game', title: 'Points per Game', things: 'games', range: [31, 68] },
   { intro: 'the minutes each student spent reading on Saturday', title: 'Minutes Spent Reading', things: 'students', range: [12, 58] },
 ]
 

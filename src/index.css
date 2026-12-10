@@ -4,44 +4,44 @@
  * Theme tokens. A theming pass should only need to change the values in :root.
  * Each token is exposed to Tailwind below (e.g. --brand-primary -> bg-brand-primary, text-brand-primary).
  *
- * Beck's Brain Gym: Anderson Mill blue + a warmed-up school yellow, navy ink, and
- * bumper-plate colors for the five strand "stations". Yellow is a fill/accent only, never text on white.
+ * Beck's Brain Gym: River Place Titans navy + silver, an electric lightning-bolt gold for energy,
+ * and bumper-plate colors for the five strand "stations". Gold is a fill/accent only, never text on white.
  */
 :root {
   /* brand */
-  --brand-primary: #1067ae;        /* school blue */
-  --brand-primary-hover: #0b5291;
+  --brand-primary: #2b3076;        /* Titans navy */
+  --brand-primary-hover: #1f2360;
   --brand-on-primary: #ffffff;
   --brand-secondary: #b8470d;      /* spotter orange (Spot Me) */
   --brand-secondary-hover: #943709;
-  --brand-accent: #ffd426;         /* school yellow, warmed; fills + highlights only */
-  --brand-accent-hover: #f5c400;
-  --brand-on-accent: #0e2440;      /* text on yellow */
+  --brand-accent: #ffc928;         /* lightning-bolt gold; fills + highlights only */
+  --brand-accent-hover: #f2b705;
+  --brand-on-accent: #161937;      /* text on gold */
   --brand-accent-ink: #7a5800;     /* text-safe gold */
 
   /* surfaces + text */
-  --surface: #edf3fa;              /* gym wall */
+  --surface: #eef0f6;              /* gym wall, cool silver */
   --surface-card: #ffffff;
-  --surface-muted: #d3dfec;        /* borders, tracks */
-  --ink: #0e2440;                  /* navy */
-  --ink-muted: #475b74;
-  --focus-ring: #0e2440;
-  --focus-ring-on-primary: #ffd426;
+  --surface-muted: #d5d8e3;        /* silver: borders, tracks */
+  --ink: #161937;                  /* deep navy */
+  --ink-muted: #4a4f6e;
+  --focus-ring: #161937;
+  --focus-ring-on-primary: #ffc928;
 
   /* feedback */
   --feedback-correct: #157a45;
   --feedback-wrong: #b3441a;       /* warm orange-red, gentler than alarm red */
 
   /* problem figures (src/utils/svg.ts); lines/text use currentColor */
-  --figure-fill: #a9d0f2;
+  --figure-fill: #c3c8ef;
 
   /*
    * Strand stations, colored like bumper plates.
    * --strand-N is the plate fill, --strand-N-ink is text-safe on white, --strand-N-on is text on the plate.
    * (1 Number & Ops, 2 Algebraic, 3 Geometry & Measurement, 4 Data, 5 Financial)
    */
-  --strand-1: #1067ae;
-  --strand-1-ink: #1067ae;
+  --strand-1: #2457b8;
+  --strand-1-ink: #2457b8;
   --strand-1-on: #ffffff;
   --strand-2: #c8243a;
   --strand-2-ink: #c8243a;
@@ -51,19 +51,24 @@
   --strand-3-on: #ffffff;
   --strand-4: #ffc21a;
   --strand-4-ink: #7f5a00;
-  --strand-4-on: #0e2440;
+  --strand-4-on: #161937;
   --strand-5: #16834a;
   --strand-5-ink: #157a45;
   --strand-5-on: #ffffff;
 
-  /* Dillo the armadillo (src/components/Dillo.tsx); public/favicon.svg hardcodes the same values */
-  --dillo-line: #0e2440;
-  --dillo-shell: #b98a5e;
-  --dillo-band: #8a603b;
-  --dillo-skin: #e7c29d;
-  --dillo-belly: #f6e2cb;
-  --dillo-cheek: #f2a48f;
-  --dillo-bar: #c3cfdc;
+  /* Volt the mascot (src/components/Mascot.tsx); public/favicon.svg hardcodes the same values.
+     The bolt and dumbbell plates use --brand-accent. */
+  --mascot-line: #161937;
+  --mascot-skin: #f0c8a4;
+  --mascot-cheek: #f2a48f;
+  --mascot-hair: #20234a;
+  --mascot-mask: #4651c8;          /* matches the cape */
+  --mascot-suit: #c5c9d4;          /* Titans silver */
+  --mascot-suit-shade: #a7abb8;
+  --mascot-cape: #4651c8;          /* brighter than the navy hero so it reads against it */
+  --mascot-cape-lining: #6f79e0;
+  --mascot-gear: #2b3076;          /* boots, belt, gloves, emblem */
+  --mascot-bar: #c5c9d4;
 
   /* type */
   --font-display-family: "Lilita One", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
@@ -140,7 +145,7 @@
     letter-spacing: 0.005em;
   }
 
-  /* Visible focus everywhere; yellow on the blue header/hero. */
+  /* Visible focus everywhere; gold on the navy header/hero. */
   :focus-visible {
     outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
@@ -154,13 +159,25 @@
 @layer components {
   /* Chunky "gym equipment" button: a solid bottom edge that squashes on tap. */
   .btn-chunky {
-    box-shadow: 0 4px 0 0 rgb(14 36 64 / 0.3);
+    box-shadow: 0 4px 0 0 rgb(22 25 55 / 0.3);
     transition: transform 90ms ease-out, box-shadow 90ms ease-out, background-color 120ms;
   }
   .btn-chunky:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 1px 0 0 rgb(14 36 64 / 0.3);
+    box-shadow: 0 1px 0 0 rgb(22 25 55 / 0.3);
   }
+}
+
+/* Comic-book halftone: dots that fade out toward the left. Decorative; hidden in print. */
+.halftone {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.14) 1.6px, transparent 2px);
+  background-size: 11px 11px;
+  -webkit-mask-image: linear-gradient(to left, #000 15%, transparent 85%);
+  mask-image: linear-gradient(to left, #000 15%, transparent 85%);
+  pointer-events: none;
+}
+@media print {
+  .halftone { display: none; }
 }
 
 /* Inline SVG figures from GeneratedProblem.figureSvg */
@@ -192,19 +209,19 @@
   0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 1; }
   100% { transform: rotate(var(--a)) translateY(-38px) scale(1); opacity: 0; }
 }
-@keyframes dillo-lift {
+@keyframes mascot-lift {
   0%, 100% { transform: translateY(0); }
   35%, 55% { transform: translateY(-10px); }
 }
-@keyframes dillo-bob {
+@keyframes mascot-bob {
   0%, 100% { transform: translateY(0) rotate(0); }
   50% { transform: translateY(-5px) rotate(-4deg); }
 }
 
 .anim-pop-in { animation: pop-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
 .anim-rep-pop { animation: rep-pop 380ms ease-out; }
-.dillo-lift { animation: dillo-lift 1.1s ease-in-out 0.3s 2; }
-.dillo-cheer { transform-box: fill-box; transform-origin: 50% 100%; animation: dillo-bob 0.6s ease-in-out 2; }
+.mascot-lift { animation: mascot-lift 1.1s ease-in-out 0.3s 2; }
+.mascot-cheer { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-bob 0.6s ease-in-out 2; }
 
 .sparks { position: absolute; inset: 0; pointer-events: none; }
 .sparks span {

@@ -531,7 +531,7 @@ function e42MoneyPicture(): GeneratedProblem {
   const dimes = randInt(dollars === 0 ? 1 : 0, 9)
   const pennies = randInt(0, 9)
   const cents = dollars * 100 + dimes * 10 + pennies
-  const who = pick(['Beck', 'Dillo', 'Sofia', 'Marcus', 'Priya', 'Diego'])
+  const who = pick(['Beck', 'Volt', 'Sofia', 'Marcus', 'Priya', 'Diego'])
   return {
     questionText: `${who} has the money shown. How much money is it, in dollars?`,
     correctAnswer: formatMoney(cents),
@@ -659,7 +659,7 @@ function f42GreatestLeastMC(): GeneratedProblem {
   const ctx = pick([
     'Four frogs jumped these distances in meters.',
     'Four friends ran a race. Here are their times in minutes.',
-    'Dillo weighed four bags of trail mix in pounds.',
+    'Volt weighed four bags of trail mix in pounds.',
   ])
   const mc = multipleChoice(`${ctx} Which number is the ${greatest ? 'greatest' : 'least'}?`, dec(target), nums.filter((n) => n !== target).map((n) => dec(n)))
   return {
@@ -839,7 +839,7 @@ function g42MixedHardToDecimal(): GeneratedProblem {
   do n = randInt(11, 59)
   while (n % 10 === 0)
   return {
-    questionText: `Dillo ran ${n}/10 miles this week. Write the distance as a decimal.`,
+    questionText: `Volt ran ${n}/10 miles this week. Write the distance as a decimal.`,
     correctAnswer: formatHundredths(n * 10, 1),
     answerFormat: 'decimal',
     hint: '10 tenths make 1 whole.',

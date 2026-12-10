@@ -66,13 +66,13 @@ function make47AHardTurns(): ProblemParts {
       checkWork: `360° ÷ 12 = 30° from one number to the next. From ${num(from)} to ${num(to)} is ${steps} ${steps === 1 ? 'jump' : 'jumps'}: ${steps} × 30° = ${steps * 30}°.`,
     }
   }
-  const name = pick(['Dillo', 'Beck', 'Ana', 'Kai'])
+  const name = pick(['Volt', 'Beck', 'Ana', 'Kai'])
   for (;;) {
     const [a, b] = sample(TURNS, 2)
     const da = (360 * a.num) / a.den
     const db = (360 * b.num) / b.den
     if (da + db >= 360) continue
-    const what = name === 'Dillo' ? 'Dillo the armadillo spins in place' : `${name} spins on a skateboard`
+    const what = name === 'Volt' ? 'Volt spins in midair' : `${name} spins on a skateboard`
     return {
       questionText: `${what}. First a ${a.text} turn, then another ${b.text} turn the same way. How many degrees is that in all?`,
       correctAnswer: String(da + db),

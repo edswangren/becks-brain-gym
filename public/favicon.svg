@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1067ae"/>
-  <g transform="translate(-30.5 3) scale(0.64)" stroke="#0e2440" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="76" cy="30" rx="7" ry="14" transform="rotate(-18 76 30)" fill="#e7c29d"/>
-    <ellipse cx="77" cy="31" rx="3" ry="8" transform="rotate(-18 77 31)" fill="#f2a48f" stroke="none"/>
-    <path d="M70 56 Q68 34 88 32 Q104 32 110 44 L136 52 Q142 56 136 62 L108 70 Q96 76 84 72 Q72 68 70 56 Z" fill="#e7c29d"/>
-    <path d="M72 46 Q76 32 90 32 Q104 33 108 44 Q92 40 72 46 Z" fill="#b98a5e"/>
-    <path d="M71 50 Q90 40 110 46" fill="none" stroke="#0e2440" stroke-width="12"/>
-    <path d="M71 50 Q90 40 110 46" fill="none" stroke="#ffd426" stroke-width="7.5"/>
-    <path d="M71 50 Q60 46 54 38 Q62 50 52 54 Q64 56 72 53" fill="#ffd426"/>
-    <ellipse cx="138" cy="57" rx="4.5" ry="5" fill="#0e2440"/>
-    <ellipse cx="98" cy="55" rx="6" ry="7" fill="#fff"/>
-    <circle cx="100" cy="56" r="3.8" fill="#0e2440" stroke="none"/>
+  <rect width="64" height="64" rx="14" fill="#2b3076"/>
+  <g transform="translate(-33.6 2.5) scale(0.82)" stroke="#161937" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="80" cy="50" r="24" fill="#f0c8a4"/>
+    <path d="M56 44 Q58 22 80 24 Q102 22 105 44 L100 37 L96 43 L90 34 L84 41 L77 33 L70 41 L64 35 L60 43 Z" fill="#20234a"/>
+    <path d="M76 28 L82 16 H77 L84 3 H92 L86 12 H91 L79 28 Z" fill="#ffc928"/>
+    <path d="M58 47 L46 41 L52 50 L44 54 L58 53" fill="#4651c8"/>
+    <path d="M57 46 Q80 39 103 46 Q105 58 94 59 Q85 59 80 53 Q75 59 66 59 Q55 58 57 46 Z" fill="#4651c8"/>
+    <ellipse cx="69" cy="51" rx="5" ry="4.6" fill="#fff"/>
+    <ellipse cx="91" cy="51" rx="5" ry="4.6" fill="#fff"/>
+    <circle cx="70.5" cy="51.5" r="2.6" fill="#161937" stroke="none"/>
+    <circle cx="92.5" cy="51.5" r="2.6" fill="#161937" stroke="none"/>
+    <path d="M71 64 Q80 71 89 64" fill="none" stroke-width="2.8"/>
   </g>
 </svg>

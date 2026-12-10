@@ -3,7 +3,7 @@
  * A theming pass should only need to edit this file (copy) and src/index.css (colors).
  *
  * Concept: a GYM for your brain. Problems are "reps", a session is a "set", strands are "stations",
- * best score is a "PR". Mascot: Dillo, an original cartoon armadillo gym buddy (src/components/Dillo.tsx).
+ * best score is a "PR". Mascot: Volt, an original comic-book kid hero and gym buddy (src/components/Mascot.tsx).
  */
 import type { AnswerFormat, Difficulty } from '../templates/types'
 import type { BreakId } from '../data/pacing'
@@ -16,14 +16,14 @@ export const brand = {
   tagline: 'Pick a station. Do your reps. Get brain\u2011strong.',
 
   mascot: {
-    name: 'Dillo',
+    name: 'Volt',
     /** Alt text for the mascot illustration. */
-    alt: 'Dillo the armadillo, wearing a yellow headband and lifting a dumbbell',
+    alt: 'Volt, a kid superhero with a mask, a cape, and a lightning-bolt cowlick, lifting a dumbbell',
   },
 
   school: {
-    name: 'Anderson Mill Elementary',
-    mascot: 'Armadillos',
+    name: 'River Place Elementary',
+    mascot: 'Titans',
   },
 
   /** Prefix for every localStorage key so this app never collides with sibling apps on the same origin. */
@@ -35,20 +35,20 @@ export const brand = {
     'Beck: 1, Homework: 0',
     'Welcome back, Beck! Time to pump up that brain.',
     'Stretch those brain muscles, Beck!',
-    'Armor up, Beck. The numbers are waiting.',
+    'Suit up, Beck. The numbers are waiting.',
     'No sweat, Beck. Just reps.',
-    'Dillo says: let’s lift some numbers!',
+    'Volt says: let’s lift some numbers!',
     'Your brain called. It wants a workout.',
     'Ready to crunch some numbers, Beck?',
     'Brains are muscles. Let’s flex, Beck!',
-    'Tough shell. Tougher brain. Let’s go!',
+    'Titan strength. Titan brain. Let’s go!',
     'Beck is in the building!',
     'Warm up those brain cells, Beck.',
     'Time to multiply your muscles!',
-    'Go Armadillos! Go Beck!',
+    'Go Titans! Go Beck!',
     'Math reps make strong brains.',
-    'Hey Beck! Dillo saved you a spot.',
-    'Let’s roll, Beck. Armadillo style.',
+    'Hey Beck! Volt saved you a spot.',
+    'Mask on, Beck. Hero mode!',
     'Beck vs. Fractions. Rematch time!',
     'Today’s plan: get smarter. Easy.',
   ],
@@ -59,18 +59,18 @@ export const brand = {
     'Beck: 1, Math: 0',
     'Beast mode: ON.',
     'Math muscles growing! 💪',
-    'Dillo is doing a happy roll!',
+    'KA-POW! Nailed it!',
     'Crushed it!',
     'Clean rep. Next!',
-    'You’re on a roll, armadillo style!',
+    'Titan power!',
     'Strong brain alert!',
     'That answer lifted heavy!',
     'Correct-a-mundo!',
     'Yes! Brain gains!',
     'Big brain energy, Beck!',
-    'Armor-zing work!',
+    'ZAP! Right on target.',
     'Perfect form, Beck!',
-    'Swish! Nothing but numbers.',
+    'BAM! Nothing but numbers.',
     'You made that look easy.',
     'Ka-ching! Rep counted.',
     'The numbers never stood a chance.',
@@ -85,13 +85,13 @@ export const brand = {
     'Missed rep. You’ll get the next one.',
     'That’s okay. Mistakes make brains stronger.',
     'Roll with it! Look at the answer below.',
-    'Oops! Dillo trips sometimes too.',
+    'Oops! Even Volt misses sometimes.',
     'Not this time. The next rep is yours!',
     'Every athlete misses. Keep lifting!',
     'Good try! Let’s see how it works.',
     'Hmm, not quite. Take a peek below.',
     'Almost! Your brain is still warming up.',
-    'Keep your shell up, Beck. You’ve got this.',
+    'Chin up, hero. You’ve got this.',
     'Wrong answer, right attitude. Next!',
     'Hard reps grow brains. Keep going!',
   ],
@@ -100,7 +100,7 @@ export const brand = {
   sessionComplete: {
     perfect: [
       'Perfect set! Beck: 10, Math: 0.',
-      'Flawless! Dillo is speechless.',
+      'Flawless! Volt is speechless.',
       '10 for 10. Somebody call the record book!',
       'Perfect set. Is your brain made of steel?',
     ],
@@ -108,7 +108,7 @@ export const brand = {
       'Strong set, Beck! Almost perfect.',
       'Huge gains today!',
       'That brain is getting buff!',
-      'Great workout! Dillo approves.',
+      'Great workout! Volt approves.',
     ],
     mid: [
       'Solid workout! A few more reps and you’ll own this.',
@@ -161,7 +161,7 @@ export const brand = {
     strandNotFound: 'Hmm, that station isn’t in this gym.',
     teksLabel: 'TEKS',
     topicCount: (practiced: number, total: number) => `${practiced} of ${total} moves practiced`,
-    stationSoon: 'Dillo is still setting up this station.',
+    stationSoon: 'Volt is still setting up this station.',
     topicGo: 'Go',
     topicSoon: 'Soon',
     answerPlaceholder: 'Your answer',
@@ -171,7 +171,7 @@ export const brand = {
     /** Keyboard tip under the answer buttons (shown only with a mouse/keyboard), e.g. "A, B, C, or D". */
     choiceKeysTip: (letters: string) => `Tip: press ${letters} on your keyboard.`,
     hintButton: 'Need a spot?',
-    hintTitle: 'Dillo spots you:',
+    hintTitle: 'Volt spots you:',
     nextLabel: 'Next rep',
     finishLabel: 'Finish set',
     restartLabel: 'Another set',
@@ -185,7 +185,7 @@ export const brand = {
     newPr: 'New PR!',
     prLabel: (best: number, total: number) => `Your PR here: ${best}/${total}`,
     checkWorkTitle: 'How it works',
-    comingSoon: 'Dillo is still building this one. Check back soon!',
+    comingSoon: 'Volt is still building this one. Check back soon!',
     noProblemsAtDifficulty: 'No reps at this level yet. Try another one.',
     difficultyGroupLabel: 'How heavy?',
     heroWorkouts: (n: number) => (n === 1 ? '1 workout done' : `${n} workouts done`),
@@ -209,25 +209,30 @@ export const brand = {
     printProblems: (n: number) => `${n} problems`,
     answerKeyTitle: 'Answer Key',
     backToPractice: 'Back to practice',
-    footer: 'Go Armadillos! Built for Beck at Anderson Mill.',
+    footer: 'Go Titans! Built for Beck at River Place.',
   },
 
   /** "What we're doing in class" copy. Module data and dates live in src/data/pacing.ts. */
   pacing: {
     eyebrow: 'This week in class',
     eyebrowBeforeYear: 'First up in 4th grade',
-    eyebrowBreak: { winter: 'After winter break', spring: 'After spring break' } satisfies Record<BreakId, string>,
-    moduleLabel: (n: number) => `Module ${n}`,
+    eyebrowBreak: {
+      fall: 'After fall break',
+      winter: 'After winter break',
+      spring: 'After spring break',
+    } satisfies Record<BreakId, string>,
+    moduleLabel: (n: number) => `Unit ${n}`,
     wrappingUp: 'Wrapping up',
-    /** One short line per module id. */
+    /** One short line per unit id. */
     moduleBlurbs: {
-      1: 'Giant numbers, rounding, and adding and subtracting big stuff.',
-      2: 'Inches, liters, grams: which unit is bigger, and how to switch.',
-      3: 'Multiply and divide bigger numbers, leftovers and all.',
-      4: 'Lines, angles, protractors, and sorting shapes.',
-      5: 'Equal fractions, comparing them, adding them up. Plus dot plots!',
-      6: 'Tenths, hundredths, money, and smart ways to use cash.',
-      7: 'Measure, convert, multiply. Then warm up for STAAR!',
+      1: 'Arrays, factors, primes, and “times as many.”',
+      2: 'Multiply bigger numbers and start dividing, leftovers and all.',
+      3: 'Equal fractions, comparing them, and meeting decimals.',
+      4: 'Adding and subtracting big numbers, plus measuring and line plots.',
+      5: 'Angles, protractors, shapes, symmetry, area, and perimeter.',
+      6: 'Tougher multiplying and dividing, plus fractions on line plots.',
+      7: 'Fractions, decimals, and multiplying, one more time. STAAR warm-up!',
+      8: 'Design a playground with scale models, area, and measuring!',
     } as Record<number, string>,
     quickStartLabel: 'Warm up on what your class is lifting:',
     showMore: (n: number) => `Show ${n} more`,
@@ -235,7 +240,7 @@ export const brand = {
     upNext: 'Up next:',
     startsAround: (date: Date) =>
       `around ${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
-    footnote: 'Based on the Round Rock ISD calendar',
+    footnote: 'Estimated from the Leander ISD calendar',
     badgeNow: 'In class now',
     badgeNext: 'Coming up',
   },

@@ -36,8 +36,8 @@ Fix the template, never the harness.
 
 - Reading level is about 3rd to 4th grade. Short sentences, one question per stem, and the question last. The stem renders at 2xl bold on a phone, so keep it to two or three short sentences.
 - Plain text with Unicode `×`, `÷`, `−`, `°`. Templates don't use `questionLatex`. If set, it replaces `questionText` entirely.
-- Names: use the file's list (`KID_NAMES`, `NAMES`, `kid()`). Beck and Dillo may appear; no other real people.
-- Contexts a Round Rock 4th grader knows: school, sports, bake sales, field trips, pets, allowance. Keep prices and quantities realistic.
+- Names: use the file's list (`KID_NAMES`, `NAMES`, `kid()`). Beck and Volt may appear; no other real people.
+- Contexts an Austin-area 4th grader knows: school, sports, bake sales, field trips, pets, allowance. Keep prices and quantities realistic.
 
 ## `hint` and `checkWork`
 

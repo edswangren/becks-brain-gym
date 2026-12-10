@@ -91,14 +91,14 @@ test('hint button reveals the spot and is recorded on the saved set', async ({ p
   const hintBtn = page.getByRole('button', { name: 'Need a spot?' })
   await expect(hintBtn).toBeVisible()
   await hintBtn.click()
-  await expect(page.getByText('Dillo spots you:')).toBeVisible()
+  await expect(page.getByText('Volt spots you:')).toBeVisible()
   await expect(hintBtn).toHaveCount(0)
 
   for (let rep = 1; rep <= TOTAL_REPS; rep++) {
     await answer(page, true)
     await nextButton(page).click()
     // The hint closes again on the next rep.
-    if (rep < TOTAL_REPS) await expect(page.getByText('Dillo spots you:')).toHaveCount(0)
+    if (rep < TOTAL_REPS) await expect(page.getByText('Volt spots you:')).toHaveCount(0)
   }
   await expect(page.getByRole('heading', { name: 'Set complete!' })).toBeVisible()
   const hints = await page.evaluate(() => JSON.parse(localStorage.getItem('bbg-sessions')!).sessions[0].hintsUsed)

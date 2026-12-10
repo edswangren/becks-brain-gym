@@ -1,6 +1,6 @@
 # Beck's Brain Gym
 
-A math gym for Beck, a 4th grader at Anderson Mill Elementary (Round Rock ISD). Go Armadillos! It practices every Texas Grade 4 math standard (TEKS) with randomized problems, and keeps track of what's getting strong and what needs a spot.
+A math gym for Beck, a 4th grader at River Place Elementary (Leander ISD). Go Titans! It practices every Texas Grade 4 math standard (TEKS) with randomized problems, and keeps track of what's getting strong and what needs a spot.
 
 **Live:** https://edswangren.github.io/becks-brain-gym/
 
@@ -9,7 +9,7 @@ A math gym for Beck, a 4th grader at Anderson Mill Elementary (Round Rock ISD). 
 - **Stations and reps.** Pick a strand ("station"), pick a topic, and do a set of 10 randomized reps at Warm-Up, Workout, or Beast Mode difficulty.
 - **Instant feedback.** Every problem has an optional hint ("Need a spot?") and a worked "How it works" explanation after answering.
 - **STAAR-style problems.** Multiple choice with tap-to-answer buttons, wrong answers built from common mistakes, and figures drawn in the app: number lines, fraction models, protractors, dot plots, money, and more.
-- **What's happening in class.** The home screen shows the unit Beck's class is on (from the Round Rock ISD calendar), with quick-start buttons, and topics are tagged "In class now" and "Coming up".
+- **What's happening in class.** The home screen shows the unit Beck's class is on (estimated from Leander ISD's unit plan and calendar), with quick-start buttons, and topics are tagged "In class now" and "Coming up".
 - **Progress that sticks.** Workout log, personal records, streaks, and a "Spot Me" list of the trickiest problems. Everything is saved in the browser; there are no accounts and no server.
 - **Printable worksheets.** Any topic, any level, with an answer key.
 - **Made for small hands.** Built for phones first, with big tap targets, readable type, and reduced motion respected.

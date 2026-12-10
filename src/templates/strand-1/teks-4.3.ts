@@ -161,7 +161,7 @@ function unitLapsHard(): GeneratedProblem {
     const r2 = randInt(1, d - 1)
     const n2 = w2 * d + r2
     return {
-      questionText: `Dillo the armadillo runs laps that are each 1/${d} mile. He runs ${fmtFrac(n1, d, { mixed: true })} miles on Monday and ${fmtFrac(n2, d, { mixed: true })} miles on Tuesday. How many laps does he run in all?`,
+      questionText: `Volt runs laps that are each 1/${d} mile. He runs ${fmtFrac(n1, d, { mixed: true })} miles on Monday and ${fmtFrac(n2, d, { mixed: true })} miles on Tuesday. How many laps does he run in all?`,
       correctAnswer: String(n1 + n2), answerFormat: 'integer',
       hint: `Find how many 1/${d}-mile laps are in each day's distance.`,
       checkWork: `Monday: ${w1} × ${d} + ${r1} = ${n1} laps. Tuesday: ${w2} × ${d} + ${r2} = ${n2} laps. Total: ${n1} + ${n2} = ${n1 + n2}.`,
@@ -681,7 +681,7 @@ function addSubLineEasy(): GeneratedProblem {
     const a = randInt(1, d - 2)
     const b = randInt(1, d - 1 - a)
     return {
-      questionText: `Dillo starts at 0. He hops ${a}/${d}, then hops ${b}/${d} more. Where does he land?`,
+      questionText: `Volt starts at 0. He jumps ${a}/${d}, then jumps ${b}/${d} more. Where does he land?`,
       ...fracAnswer(a + b, d),
       figureSvg: fractionNumberLine({ min: 0, max: 1, den: d, labels: 'ends', jumps: [{ from: 0, to: a, label: `${a}/${d}` }, { from: a, to: a + b, label: `${b}/${d}` }] }),
       hint: `Each tick mark is 1/${d}. Count the ticks from 0.`,
@@ -691,7 +691,7 @@ function addSubLineEasy(): GeneratedProblem {
   const a = randInt(3, d)
   const b = randInt(1, a - 1)
   return {
-    questionText: `Dillo starts at ${fmtFrac(a, d, { mixed: true })}. He hops back ${b}/${d}. Where does he land?`,
+    questionText: `Volt starts at ${fmtFrac(a, d, { mixed: true })}. He jumps back ${b}/${d}. Where does he land?`,
     ...fracAnswer(a - b, d),
     figureSvg: fractionNumberLine({ min: 0, max: 1, den: d, labels: 'ends', jumps: [{ from: a, to: a - b, label: `${b}/${d}` }] }),
     hint: `Each tick mark is 1/${d}. Count back from where he starts.`,

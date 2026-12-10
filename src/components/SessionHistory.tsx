@@ -4,7 +4,7 @@ import { getStrandForCode, getStandardByCode } from '../data/teks-catalog'
 import { brand } from '../config/brand'
 import { getStrandStyle } from '../config/strand-styles'
 import { scoreTextClass } from '../config/score-styles'
-import Dillo from './Dillo'
+import Mascot from './Mascot'
 
 export default function SessionHistory() {
   const sessions = getSessions().slice().reverse()
@@ -16,7 +16,7 @@ export default function SessionHistory() {
 
       {sessions.length === 0 ? (
         <div className="text-center py-10">
-          <Dillo className="w-32 mx-auto mb-4" />
+          <Mascot className="w-32 mx-auto mb-4" />
           <p className="text-ink-muted text-lg mb-4">{brand.ui.historyEmpty}</p>
           <Link
             to="/"

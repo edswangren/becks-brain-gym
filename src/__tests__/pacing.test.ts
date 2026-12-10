@@ -10,6 +10,8 @@ import {
   isBeforeSchoolYear,
   isModuleEndingSoon,
   toIsoDate,
+  currentModuleIndex,
+  type PacingModule,
 } from '../data/pacing'
 import { getStandardByCode, strands } from '../data/teks-catalog'
 
@@ -41,31 +43,32 @@ describe('pacing data', () => {
   it('modules have no duplicate codes and match docs/curriculum.md', () => {
     for (const m of pacingModules) expect(new Set(m.teks).size).toBe(m.teks.length)
     expect(pacingModules.find((m) => m.id === 4)!.teks).toEqual([
-      '4.6A', '4.6B', '4.6C', '4.6D', '4.7A', '4.7B', '4.7C', '4.7D', '4.7E',
+      '4.2A', '4.2B', '4.2C', '4.2D', '4.4A', '4.4G', '4.5A', '4.5B', '4.8A', '4.8B', '4.8C', '4.9A', '4.9B',
     ])
-    expect(pacingModules.find((m) => m.id === 6)!.teks).toEqual([
-      '4.2A', '4.2B', '4.2E', '4.2F', '4.2G', '4.2H', '4.3C', '4.3G', '4.4A', '4.8C',
-      '4.10A', '4.10B', '4.10C', '4.10D', '4.10E',
+    expect(pacingModules.find((m) => m.id === 5)!.teks).toEqual([
+      '4.4C', '4.4D', '4.5A', '4.5C', '4.5D', '4.6A', '4.6B', '4.6C', '4.6D',
+      '4.7A', '4.7B', '4.7C', '4.7D', '4.7E', '4.8C',
     ])
   })
 
   it('modules are ordered, well-formed, and inside the school year', () => {
-    expect(pacingModules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    expect(pacingModules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
     for (const [i, m] of pacingModules.entries()) {
       expect(m.start <= m.end).toBe(true)
       expect(m.start >= schoolYear.firstDay && m.end <= schoolYear.lastDay).toBe(true)
-      if (i > 0) expect(m.start >= pacingModules[i - 1].start).toBe(true)
+      if (i > 0) expect(m.start > pacingModules[i - 1].end).toBe(true) // no overlaps in this calendar
       expect(m.kidTitle.length).toBeGreaterThan(0)
     }
-    expect(schoolYear.firstDay).toBe('2026-08-19')
+    expect(schoolYear.firstDay).toBe('2026-08-12')
     expect(schoolYear.lastDay).toBe('2027-05-27')
   })
 
-  it('every catalog standard is taught in at least one module', () => {
+  it('every catalog standard is taught in a unit, except floating financial literacy', () => {
     // Not required by the app, but a gap here would usually mean a typo in the table.
+    // LISD teaches 4.10 "in the 1st, 2nd or 3rd nine weeks", so it has no unit.
     const taught = new Set(pacingModules.flatMap((m) => m.teks))
     const catalog = strands.flatMap((s) => s.standards.map((st) => st.code))
-    expect(catalog.filter((c) => !taught.has(c))).toEqual([])
+    expect(catalog.filter((c) => !taught.has(c))).toEqual(['4.10A', '4.10B', '4.10C', '4.10D', '4.10E'])
   })
 })
 
@@ -77,36 +80,60 @@ describe('toIsoDate', () => {
 })
 
 describe('getCurrentModule / getNextModule', () => {
-  it('Dec 9, 2026: Module 4 wrapping up, Module 5 next', () => {
+  it('Dec 9, 2026: Unit 4, Unit 5 next', () => {
     const t = d(2026, 12, 9)
     expect(cur(t)).toBe(4)
-    expect(getCurrentModule(t)!.kidTitle).toBe('Angles & Shapes')
+    expect(getCurrentModule(t)!.kidTitle).toBe('Add, Subtract & Measure')
     expect(next(t)).toBe(5)
-    expect(getNextModule(t)!.kidTitle).toBe('Fractions')
-    expect(isModuleEndingSoon(t)).toBe(true)
+    expect(getNextModule(t)!.kidTitle).toBe('Angles & Shapes')
+    expect(isModuleEndingSoon(t)).toBe(false) // ends Dec 18
   })
 
-  it('shared boundary days go to the new module', () => {
-    expect(cur(d(2026, 9, 17))).toBe(1)
-    expect(cur(d(2026, 9, 18))).toBe(2) // M1 ends + M2 starts
-    expect(cur(d(2026, 9, 27))).toBe(2)
-    expect(cur(d(2026, 9, 28))).toBe(3) // M2 runs to Sep 30, M3 starts Sep 28
-    expect(cur(d(2026, 9, 30))).toBe(3)
-    expect(cur(d(2026, 11, 12))).toBe(3)
-    expect(cur(d(2026, 11, 13))).toBe(4)
-    expect(cur(d(2026, 12, 10))).toBe(5) // M4 ends + M5 starts
-    expect(next(d(2026, 12, 10))).toBe(6)
-    expect(cur(d(2027, 2, 19))).toBe(6)
+  it('unit boundaries, including the weekend gaps between units', () => {
+    expect(cur(d(2026, 9, 10))).toBe(1)
+    expect(cur(d(2026, 9, 11))).toBe(2)
+    expect(cur(d(2026, 10, 14))).toBe(2)
+    expect(cur(d(2026, 10, 15))).toBe(3)
+    expect(cur(d(2026, 11, 13))).toBe(3)
+    expect(cur(d(2026, 11, 14))).toBe(4) // Saturday: in a gap, the next unit
+    expect(cur(d(2026, 11, 15))).toBe(4)
+    expect(cur(d(2026, 11, 16))).toBe(4)
+    expect(cur(d(2027, 2, 5))).toBe(5)
+    expect(cur(d(2027, 2, 6))).toBe(6)
+    expect(next(d(2027, 2, 6))).toBe(7)
+    expect(cur(d(2027, 4, 23))).toBe(7)
+    expect(cur(d(2027, 4, 24))).toBe(8)
+  })
+
+  it('shared boundary days go to the new module (made-up calendar)', () => {
+    const mod = (id: number, start: string, end: string): PacingModule => ({ id, title: '', kidTitle: '', start, end, teks: [] })
+    const mods = [mod(1, '2026-09-01', '2026-09-18'), mod(2, '2026-09-18', '2026-09-30'), mod(3, '2026-09-28', '2026-10-30')]
+    expect(currentModuleIndex(d(2026, 9, 17), mods)).toBe(0)
+    expect(currentModuleIndex(d(2026, 9, 18), mods)).toBe(1)
+    expect(currentModuleIndex(d(2026, 9, 28), mods)).toBe(2) // overlaps M2, which started earlier
+    expect(currentModuleIndex(d(2026, 9, 30), mods)).toBe(2)
   })
 
   it('first and last module days', () => {
-    expect(cur(d(2026, 8, 19))).toBe(1)
-    expect(next(d(2026, 8, 19))).toBe(2)
-    expect(cur(d(2027, 3, 22))).toBe(7)
-    expect(next(d(2027, 3, 22))).toBe(null)
+    expect(cur(d(2026, 8, 12))).toBe(1)
+    expect(next(d(2026, 8, 12))).toBe(2)
+    expect(cur(d(2027, 4, 27))).toBe(8)
+    expect(next(d(2027, 4, 27))).toBe(null)
+    expect(cur(d(2027, 5, 27))).toBe(8)
+    expect(isModuleEndingSoon(d(2027, 5, 24))).toBe(false) // nothing follows
   })
 
-  it('winter break keeps Module 5 (it resumes after break)', () => {
+  it('fall break sits inside Unit 4', () => {
+    for (const t of [d(2026, 11, 23), d(2026, 11, 27)]) {
+      expect(cur(t)).toBe(4)
+      expect(getBreak(t)?.id).toBe('fall')
+    }
+    expect(getBreak(d(2026, 11, 20))).toBe(null)
+    expect(getBreak(d(2026, 11, 30))).toBe(null)
+  })
+
+  it('winter break (gap between units) returns Unit 5, which starts after break', () => {
+    expect(cur(d(2026, 12, 18))).toBe(4)
     for (const t of [d(2026, 12, 21), d(2026, 12, 25), d(2027, 1, 1), d(2027, 1, 4)]) {
       expect(cur(t)).toBe(5)
       expect(next(t)).toBe(6)
@@ -116,30 +143,30 @@ describe('getCurrentModule / getNextModule', () => {
     expect(getBreak(d(2027, 1, 5))).toBe(null)
   })
 
-  it('spring break (gap between modules) returns Module 7, which resumes next', () => {
+  it('spring break (gap between units) returns Unit 7, which resumes next', () => {
     expect(cur(d(2027, 3, 12))).toBe(6)
     for (const t of [d(2027, 3, 13), d(2027, 3, 15), d(2027, 3, 19), d(2027, 3, 21)]) {
       expect(cur(t)).toBe(7)
-      expect(next(t)).toBe(null)
+      expect(next(t)).toBe(8)
     }
     expect(getBreak(d(2027, 3, 17))?.id).toBe('spring')
   })
 
-  it('before Aug 19, 2026: the first module', () => {
-    for (const t of [d(2026, 8, 18), d(2026, 6, 1), d(2025, 12, 1)]) {
+  it('before Aug 12, 2026: the first module', () => {
+    for (const t of [d(2026, 8, 11), d(2026, 6, 1), d(2025, 12, 1)]) {
       expect(cur(t)).toBe(1)
       expect(next(t)).toBe(2)
       expect(isBeforeSchoolYear(t)).toBe(true)
       expect(isModuleEndingSoon(t)).toBe(false)
     }
-    expect(isBeforeSchoolYear(d(2026, 8, 19))).toBe(false)
+    expect(isBeforeSchoolYear(d(2026, 8, 12))).toBe(false)
   })
 
-  it('after Module 7 ends, it stays current through the last day (STAAR review)', () => {
-    expect(cur(d(2027, 4, 16))).toBe(7)
-    expect(cur(d(2027, 4, 30))).toBe(7)
-    expect(cur(d(2027, 5, 27))).toBe(7)
-    expect(isModuleEndingSoon(d(2027, 4, 14))).toBe(false) // nothing follows
+  it('after the last module ends, it stays current (made-up calendar)', () => {
+    const mod = (id: number, start: string, end: string): PacingModule => ({ id, title: '', kidTitle: '', start, end, teks: [] })
+    const mods = [mod(1, '2026-09-01', '2026-09-18'), mod(2, '2026-09-21', '2027-04-16')]
+    expect(currentModuleIndex(d(2027, 4, 30), mods)).toBe(1)
+    expect(currentModuleIndex(d(2027, 5, 27), mods)).toBe(1)
   })
 
   it('after May 27, 2027: null', () => {
@@ -150,51 +177,50 @@ describe('getCurrentModule / getNextModule', () => {
   })
 
   it('ending-soon window', () => {
-    expect(isModuleEndingSoon(d(2026, 12, 5))).toBe(false) // 5 days out
-    expect(isModuleEndingSoon(d(2026, 12, 6))).toBe(true) // 4 days out
-    expect(isModuleEndingSoon(d(2026, 11, 20))).toBe(false)
+    expect(isModuleEndingSoon(d(2026, 12, 13))).toBe(false) // 5 days out
+    expect(isModuleEndingSoon(d(2026, 12, 14))).toBe(true) // 4 days out
+    expect(isModuleEndingSoon(d(2026, 12, 18))).toBe(true)
+    expect(isModuleEndingSoon(d(2026, 12, 21))).toBe(false) // winter break: Unit 5 is current
   })
 })
 
 describe('getPacingStatus', () => {
   it('Dec 9, 2026', () => {
     const t = d(2026, 12, 9)
-    expect(getPacingStatus('4.6A', t)).toBe('now')
-    expect(getPacingStatus('4.7E', t)).toBe('now')
-    expect(getPacingStatus('4.3A', t)).toBe('next')
-    expect(getPacingStatus('4.9B', t)).toBe('next')
-    expect(getPacingStatus('4.2A', t)).toBe('done') // M1 (also M6, but M1 is past)
-    expect(getPacingStatus('4.4D', t)).toBe('done')
-    expect(getPacingStatus('4.8B', t)).toBe('done')
-    expect(getPacingStatus('4.10A', t)).toBe('later') // M6 only
-    expect(getPacingStatus('4.2E', t)).toBe('later')
+    expect(getPacingStatus('4.2C', t)).toBe('now')
+    expect(getPacingStatus('4.9A', t)).toBe('now')
+    expect(getPacingStatus('4.6A', t)).toBe('next')
+    expect(getPacingStatus('4.7E', t)).toBe('next')
+    expect(getPacingStatus('4.3A', t)).toBe('done') // Unit 3 (also Unit 6, but Unit 3 is past)
+    expect(getPacingStatus('4.4F', t)).toBe('done')
+    expect(getPacingStatus('4.10A', t)).toBe('later') // floats; in no unit
   })
 
   it('now beats next beats done for repeated standards', () => {
-    // 4.4H is in M3 and M7; 4.5A is in M1, M3, M7.
-    expect(getPacingStatus('4.4H', d(2026, 10, 15))).toBe('now')
-    // 4.3C is in M5 (now) and M6 (next) on Jan 10.
-    expect(getPacingStatus('4.3C', d(2027, 1, 10))).toBe('now')
-    // 4.4A is in M1 (done) and M6 (next) on Jan 10.
-    expect(getPacingStatus('4.4A', d(2027, 1, 10))).toBe('next')
+    // 4.8A is in Units 1, 2, 4, 6, 8; on Oct 1 Unit 2 is current.
+    expect(getPacingStatus('4.8A', d(2026, 10, 1))).toBe('now')
+    // 4.4D was done in Units 1–2 and is in Unit 5 (next) on Dec 9.
+    expect(getPacingStatus('4.4D', d(2026, 12, 9))).toBe('next')
+    // 4.3C is in Unit 6 (now) and Unit 7 (next) on Feb 10.
+    expect(getPacingStatus('4.3C', d(2027, 2, 10))).toBe('now')
   })
 
   it('before the year: module 1 now, module 2 next, nothing done', () => {
     const t = d(2026, 8, 1)
-    expect(getPacingStatus('4.2A', t)).toBe('now')
-    expect(getPacingStatus('4.8A', t)).toBe('next')
+    expect(getPacingStatus('4.4D', t)).toBe('now')
+    expect(getPacingStatus('4.2A', t)).toBe('next')
     expect(getPacingStatus('4.6A', t)).toBe('later')
   })
 
-  it('after the year: everything taught is done', () => {
+  it('after the year: everything taught in a unit is done', () => {
     const t = d(2027, 6, 1)
     expect(getPacingStatus('4.6A', t)).toBe('done')
-    expect(getPacingStatus('4.10E', t)).toBe('done')
+    expect(getPacingStatus('4.10E', t)).toBe('later')
     expect(getPacingStatus('9.9Z', t)).toBe('later')
   })
 
-  it('on a shared boundary day, the old module counts as done', () => {
-    expect(getPacingStatus('4.6A', d(2026, 12, 10))).toBe('done')
-    expect(getPacingStatus('4.3A', d(2026, 12, 10))).toBe('now')
+  it('a unit that just ended counts as done', () => {
+    expect(getPacingStatus('4.3G', d(2026, 11, 16))).toBe('done')
+    expect(getPacingStatus('4.2D', d(2026, 11, 16))).toBe('now')
   })
 })

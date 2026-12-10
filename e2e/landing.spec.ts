@@ -15,32 +15,40 @@ test('landing renders with stations and no console errors', async ({ page }) => 
   await expectNoHorizontalOverflow(page, 'on landing')
 })
 
-test('class-now card on 2026-12-09 shows Angles & Shapes, up next Fractions', async ({ page }) => {
+test('class-now card on 2026-12-09 shows Add, Subtract & Measure, up next Angles & Shapes', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
   await go(page, '/')
-  const card = page.getByRole('region', { name: 'Angles & Shapes' })
+  const card = page.getByRole('region', { name: 'Add, Subtract & Measure' })
   await expect(card).toBeVisible()
   await expect(card.getByText('This week in class')).toBeVisible()
-  await expect(card.getByText('Module 4')).toBeVisible()
-  // Module 4 ends Dec 10: within the 4-day "wrapping up" window.
-  await expect(card.getByText('Wrapping up')).toBeVisible()
-  await expect(card.getByText(/Up next:\s*Fractions/)).toBeVisible()
+  await expect(card.getByText('Unit 4')).toBeVisible()
+  await expect(card.getByText('Wrapping up')).toHaveCount(0) // Unit 4 ends Dec 18
+  await expect(card.getByText(/Up next:\s*Angles & Shapes/)).toBeVisible()
+  await expect(card.getByText('Estimated from the Leander ISD calendar')).toBeVisible()
 
-  // Quick starts: 3 shown, the rest behind "Show N more" (Module 4 has 9 standards).
+  // Quick starts: 3 shown, the rest behind "Show N more" (Unit 4 has 13 standards).
   const quick = card.getByRole('link')
   await expect(quick).toHaveCount(3)
-  await card.getByRole('button', { name: 'Show 6 more' }).click()
-  await expect(quick).toHaveCount(9)
+  await card.getByRole('button', { name: 'Show 10 more' }).click()
+  await expect(quick).toHaveCount(13)
   await expect(card.getByRole('button', { name: 'Show fewer' })).toHaveAttribute('aria-expanded', 'true')
 
   await quick.first().click()
-  await expect(page).toHaveURL(/#\/practice\/4\.6A$/)
+  await expect(page).toHaveURL(/#\/practice\/4\.2A$/)
 })
 
-test('class-now card moves to Fractions on the shared day (2026-12-10)', async ({ page }) => {
-  await page.clock.setFixedTime(new Date(2026, 11, 10, 10, 0, 0))
+test('class-now card is wrapping up on 2026-12-15', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 15, 10, 0, 0))
   await go(page, '/')
-  await expect(page.getByRole('region', { name: 'Fractions' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Add, Subtract & Measure' }).getByText('Wrapping up')).toBeVisible()
+})
+
+test('class-now card shows Angles & Shapes after winter break (2026-12-22)', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 22, 10, 0, 0))
+  await go(page, '/')
+  const card = page.getByRole('region', { name: 'Angles & Shapes' })
+  await expect(card).toBeVisible()
+  await expect(card.getByText('After winter break')).toBeVisible()
 })
 
 test('nav reaches Workout Log and Spot Me (empty states)', async ({ page }) => {
@@ -63,7 +71,7 @@ test('unknown station shows a friendly not-found message', async ({ page }) => {
 
 test('unknown TEKS code shows coming soon', async ({ page }) => {
   await go(page, '/practice/4.99Z')
-  await expect(page.getByText('Dillo is still building this one')).toBeVisible()
+  await expect(page.getByText('Volt is still building this one')).toBeVisible()
 })
 
 for (const strand of strands) {
@@ -89,9 +97,10 @@ for (const strand of strands) {
   })
 }
 
-test('strand 3 shows pacing badges on 2026-12-09', async ({ page }) => {
+test('pacing badges on 2026-12-09', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
   await go(page, '/strand/3')
-  await expect(page.locator('a[href="#/practice/4.6A"]')).toContainText('In class now')
-  await expect(page.locator('a[href="#/practice/4.8A"]')).not.toContainText('In class now')
+  await expect(page.locator('a[href="#/practice/4.8A"]')).toContainText('In class now')
+  await expect(page.locator('a[href="#/practice/4.6A"]')).toContainText('Coming up')
+  await expect(page.locator('a[href="#/practice/4.6A"]')).not.toContainText('In class now')
 })

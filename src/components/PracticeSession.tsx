@@ -15,7 +15,7 @@ import { brand, pick } from '../config/brand'
 import { getStrandStyle } from '../config/strand-styles'
 import { scoreTextClass } from '../config/score-styles'
 import BackLink from './BackLink'
-import Dillo from './Dillo'
+import Mascot from './Mascot'
 import { choiceLabel } from '../utils/choices'
 import { parseDifficulty } from '../utils/difficulty'
 
@@ -173,7 +173,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
       <div>
         <BackLink to={backTo}>{backLabel}</BackLink>
         <div className="text-center py-10">
-          <Dillo className="w-32 mx-auto mb-4" />
+          <Mascot className="w-32 mx-auto mb-4" />
           <h1 className="text-3xl mb-2">{brand.ui.teksLabel} {teksCode}</h1>
           <p className="text-ink-muted">{brand.ui.comingSoon}</p>
         </div>
@@ -208,7 +208,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
         <BackLink to={backTo}>{backLabel}</BackLink>
         <div className="anim-pop-in relative mt-2 bg-surface-card rounded-3xl border-2 border-surface-muted px-5 pt-6 pb-7 text-center overflow-hidden">
           <div className="absolute inset-x-0 top-0 h-2 bg-brand-accent" aria-hidden="true" />
-          <Dillo motion="cheer" className="w-28 mx-auto" />
+          <Mascot motion="cheer" className="w-28 mx-auto" />
           <h1 className="text-3xl mt-1">{brand.ui.sessionCompleteTitle}</h1>
           <p className="text-ink-muted mt-1 flex items-center justify-center gap-2 flex-wrap">
             {codeChip}

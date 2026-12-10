@@ -46,7 +46,7 @@ const stripAdditive: Gen = () => {
     const ctx = pick([
       `${k1} and ${k2} picked ${T} bluebonnets in all. ${k1} picked ${a}. The letter ${L} stands for the number ${k2} picked.`,
       `A class needs ${T} points to win a prize. They have ${a} points so far. The letter ${L} stands for the points they still need.`,
-      `Dillo did ${T} reps today. Dillo did ${a} reps in the morning. The letter ${L} stands for the reps in the afternoon.`,
+      `Volt did ${T} reps today. Volt did ${a} reps in the morning. The letter ${L} stands for the reps in the afternoon.`,
     ])
     return intAnswer(
       `${ctx} The strip diagram shows this. What is the value of ${L}?`,
@@ -632,7 +632,7 @@ const areaPerimeterStory: Gen = () => {
   const s = randInt(4, 12)
   if (v === 2) {
     return intAnswer(
-      `Dillo's pen is a square with sides that are ${s} meters long. What is the perimeter of the pen in meters?`,
+      `Volt's secret hideout is a square with sides that are ${s} meters long. What is the perimeter of the pen in meters?`,
       4 * s,
       'A square has 4 equal sides.',
       `P = 4 × ${s} = ${4 * s} meters.`,

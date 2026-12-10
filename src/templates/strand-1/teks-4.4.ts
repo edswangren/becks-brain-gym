@@ -242,7 +242,7 @@ const decimalWord: Gen = () => {
     const gain = decimalValue(pb, 1, 3)
     const after = before + gain
     return {
-      questionText: `Dillo the armadillo weighed ${fmtHundredths(before, pa)} kilograms in the spring. Now Dillo weighs ${fmtExact(after)} kilograms. How many kilograms did Dillo gain?`,
+      questionText: `Beck's puppy weighed ${fmtHundredths(before, pa)} kilograms in the spring. Now the puppy weighs ${fmtExact(after)} kilograms. How many kilograms did the puppy gain?`,
       correctAnswer: fmtExact(gain),
       answerFormat: 'decimal',
       hint: 'Find the difference between the two weights. Line up the decimal points.',
@@ -305,7 +305,7 @@ const moneyTwoStep: Gen = () => {
   const cap = randInt(450, 899)
   const left = start - shirt - cap
   return {
-    questionText: `${k} had ${fmtMoney(start)}. At a Round Rock Express game, ${k} bought a T-shirt for ${fmtMoney(shirt)} and a cap for ${fmtMoney(cap)}. How much money does ${k} have left?`,
+    questionText: `${k} had ${fmtMoney(start)}. At an Austin FC game, ${k} bought a T-shirt for ${fmtMoney(shirt)} and a cap for ${fmtMoney(cap)}. How much money does ${k} have left?`,
     correctAnswer: fmtMoney(left),
     answerFormat: 'money',
     hint: 'Subtract both prices from the starting amount (or add the prices first).',
@@ -911,7 +911,7 @@ function remainderStory(kind: RemainderKind, D: number, d: number): string {
   if (kind === 'left') {
     return pick([
       `${k} has ${D} stickers and puts ${d} on each page, filling as many pages as possible. How many stickers are left over?`,
-      `Dillo has ${D} beetle snacks. Dillo puts ${d} in each bowl, filling as many bowls as possible. How many snacks are left over?`,
+      `Volt has ${D} energy bites. Volt puts ${d} in each bag, filling as many bags as possible. How many snacks are left over?`,
       `A team has ${D} water bottles. They put ${d} in each cooler, filling as many coolers as possible. How many bottles are left over?`,
     ])
   }
