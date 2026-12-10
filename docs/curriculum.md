@@ -44,77 +44,61 @@ How the app uses them:
 
 Labeling: Beck never sees "3rd grade", "Grade 3", "review", or a 3.x code. The feature is "Core Strength", the skills are "Core" moves, and the UI shows a "Core" chip where a TEKS code would go. All of that copy lives in `brand.core`.
 
-## Leander ISD pacing, 2026–27 (Bridges in Mathematics, Grade 4)
+## Leander ISD pacing, 2026–27 (Amplify Desmos Math Texas, Grade 4)
 
 Sources:
-- LISD Elementary Curriculum page: https://www.leanderisd.org/elementary_curriculum
-- Grade 4 Year at a Glance (YAG), linked from that page: https://docs.google.com/spreadsheets/d/1plSOSgNR2oV3SHdIsny_n77_2O7krfXv_PWCJOItrvQ/edit
-- Parent curriculum overview: https://docs.google.com/document/d/1itaPDXTcdXBlmAu1HxohQGedakEjdTL1Qoxgbb0ZBsg/edit
+- Adoption: https://news.leanderisd.org/board-briefs-june-4-2026/. Trustees approved "Amplify Desmos Math Texas as the district's new Tier 1 K–5 math instructional resource". Early-implementation campuses use it in 2026–27, and it goes district-wide in 2027–28. Three elementary schools piloted it in 2025–26 (https://news.leanderisd.org/board-briefs-may-21-2026/).
+- In use this year: https://news.leanderisd.org/board-briefs-oct-15-2026/. The Oct 15, 2026 math goal report lists "Continue implementation of the new K–5 Amplify Desmos Math resource".
+- Units, sub-units, lessons, and TEKS per lesson: Amplify's Grade 4 TEKS scope and sequence, prepared for TEA's IMRA review: https://rebuild.prod.amplify.com/wp-content/uploads/2025/08/G4-Amplify-Desmos-Math-Texas-CG-Hub-Overview.pdf. The unit order matches Amplify's Texas caregiver hub: https://amplify.com/caregiver-hub/tx-amplify-desmos-math-k-5/.
+- TEA IMRA Grade 4 report (100% TEKS): https://im.tea.texas.gov/sites/default/files/evaluations/MATHK12_Amplify%20Desmos%20Math%2C%204.pdf
 
 About the curriculum:
-- The YAG never names the program, but its unit and module names are Bridges in Mathematics Grade 4.
-- On June 4, 2026, the board adopted Amplify Desmos Math Texas. It is optional for "early implementation campuses" in 2026–27 and goes district-wide in 2027–28 (https://news.leanderisd.org/board-briefs-june-4-2026/).
-- Nothing public says whether River Place is an early campus. Bridges is the best guess. If the parent learns the class uses Amplify, redo this table with `/update-pacing`.
-- For 2027–28 (grade 5), expect Amplify.
+- The app switched from Bridges in Mathematics to Amplify on 2026-12-09, after the parent found the Oct 15 board brief. The old Bridges-era Year at a Glance is still linked from https://www.leanderisd.org/elementary_curriculum; ignore it.
+- No public source names the early-implementation campuses. The parent says River Place uses Amplify.
+- Use the Texas edition. The national (CCSS) edition has 7 units, starting with "Factors and Multiples". Search results that say "Unit 2: Fraction Equivalence" or "Unit 7: Angles" are the national edition.
+- Expect Amplify in 2027–28 (grade 5) as well.
 
 How the dates were set:
-- The YAG puts two units in each nine weeks, each "4-5 Weeks/20 days", and gives no dates. LISD's grading-period dates aren't published.
-- So the dates below are estimates. Semester 1 runs to winter break, and the 3rd nine weeks ends before spring break. Each half-semester is split evenly by school days.
+- Amplify's day counts are in the login-only Teacher Edition. The IMRA report says it offers 165- and 210-day calendars. LISD publishes no Amplify pacing.
+- So the dates are estimates: one school day per lesson, plus a pre-unit check, one quiz per sub-unit, and an end-of-unit assessment. Days are counted over the LISD calendar below.
+  - At that pace, Units 1–4 end at winter break and Units 5–6 end at spring break.
+  - STAAR review (not an Amplify unit) runs from spring break to the last day. It holds the 13 readiness standards, and the card labels it "STAAR prep" instead of a unit number.
+- Personal Financial Literacy (4.10A–E) is its own sub-unit in Unit 4, so it gets class badges.
 
-| Unit | Title | TEKS (union of the YAG's modules) | Est. dates |
-|---|---|---|---|
-| 1 | Multiplicative Thinking | 4.4D, 4.4F, 4.4H, 4.5A–B, 4.8A–C | Aug 12 – Sep 10, 2026 |
-| 2 | Multi-Digit Multiplication & Early Division | 4.2A–B, 4.4B–F, 4.4H, 4.5A–D, 4.8A | Sep 11 – Oct 14 |
-| 3 | Fractions & Decimals | 4.2A–B, 4.2E–H, 4.3A–G | Oct 15 – Nov 13 |
-| 4 | Addition, Subtraction & Measurement | 4.2A–D, 4.4A, 4.4G, 4.5A–B, 4.8A–C, 4.9A–B | Nov 16 – Dec 18 |
-| 5 | Geometry & Measurement | 4.4C–D, 4.5A, 4.5C–D, 4.6A–D, 4.7A–E, 4.8C | Jan 5 – Feb 5, 2027 |
-| 6 | Multiplication & Division, Data & Fractions | 4.2E, 4.2G, 4.3A, 4.3C, 4.3E, 4.4A–H, 4.5A–B, 4.5D, 4.8A, 4.8C, 4.9A–B | Feb 8 – Mar 12 |
-| 7 | Reviewing & Extending Fractions, Decimals & Multi-Digit Multiplication | 4.2B, 4.2E–H, 4.3C–D, 4.3G, 4.4C–D, 4.4G–H, 4.5A | Mar 22 – Apr 23 (STAAR in late April) |
-| 8 | Playground Design (project unit) | 4.4A, 4.5C–D, 4.6C, 4.7A, 4.7C–D, 4.8A–C, 4.9A–B | Apr 27 – May 27 |
+| Unit | Title | Lessons | TEKS (union of the unit's lessons) | Est. dates |
+|---|---|---|---|---|
+| 1 | Fraction Equivalence and Comparison | 15 | 4.3A–D, 4.3G | Aug 12 – Sep 8, 2026 |
+| 2 | Extending Operations to Fractions | 9 | 4.3A–B, 4.3E–F, 4.8C, 4.9A–B | Sep 9 – Sep 25 |
+| 3 | From Hundredths to One Billion | 23 | 4.2A–H, 4.3G, 4.4A, 4.4G, 4.8C | Sep 28 – Nov 10 |
+| 4 | Mathematical Relationships and Financial Literacy | 19 | 4.2A, 4.4A–B, 4.4H, 4.5A–B, 4.8A–C, 4.9A–B, 4.10A–E | Nov 11 – Dec 18 |
+| 5 | Multiplying and Dividing Multi-Digit Numbers | 22 | 4.4C–H, 4.5A, 4.5C–D, 4.8B–C | Jan 5 – Feb 9, 2027 |
+| 6 | Angles and Properties of Shapes | 16 | 4.6A–D, 4.7A–E | Feb 10 – Mar 12 |
+| 7 (app only) | STAAR Review | — | readiness: 4.2B, 4.2G, 4.3D–E, 4.4A, 4.4H, 4.5A–B, 4.5D, 4.6D, 4.7C, 4.8C, 4.9A | Mar 22 – May 27 (STAAR in late April) |
 
-Personal Financial Literacy (4.10A–E) "must be taught in the 1st, 2nd or 3rd nine weeks". It has no fixed slot, so it is in no unit in the app and never gets a class badge.
-
-Module detail from the YAG (each unit has four modules), useful when the parent names a module:
+Sub-units, useful when the parent names a topic or lesson number (lesson numbers are unit.lesson, e.g. 3.14):
 - U1:
-  - Models for Multiplication & Division
-  - Primes & Composites
-  - Multiplicative Comparisons & Equations
-  - Measurement Experiences
+  - Size and Location of Fractions (1.01–1.04)
+  - Equivalent Fractions (1.05–1.10)
+  - Fraction Comparison (1.11–1.15)
 - U2:
-  - Building Multiplication Arrays
-  - Arrays & Ratio Tables
-  - Multiplication Stories & Strategies
-  - Early Division with Remainders
+  - Adding and Subtracting Fractions With Equal Denominators (2.01–2.09). Lessons 2.08–2.09 are dot plots and frequency tables with fraction data.
 - U3:
-  - Equivalent Fractions
-  - Comparing, Composing & Decomposing Fractions & Mixed Numbers
-  - Introducing Decimals
-  - Fractions & Decimals
+  - Decimal Place Value (3.01–3.08)
+  - Place Value Relationships Through 1,000,000,000 (3.09–3.15)
+  - Adding and Subtracting Whole Numbers (3.16–3.19)
+  - Adding and Subtracting Decimals (3.20–3.23)
 - U4:
-  - Place Value & the Standard Algorithm
-  - The Standard Subtraction Algorithm
-  - Measurement
-  - Measurement & Data Displays
+  - Algebraic Reasoning (4.01–4.07): multiplicative comparison, input-output tables, patterns
+  - Converting Measurements (4.08–4.12)
+  - Financial Literacy (4.13–4.19)
 - U5:
-  - Measuring Angles
-  - Polygons & Symmetry
-  - Area & Perimeter
-  - Angles in Motion
+  - Multi-Digit Multiplication (5.01–5.09)
+  - Multi-Digit Division (5.10–5.15)
+  - Remainders and Problem Solving (5.16–5.22)
 - U6:
-  - Multiplication & Division Strategies
-  - Revisiting Area & Perimeter
-  - Line Plots, Fractions & Division
-  - More Division
-- U7:
-  - Comparing Fractions & Writing Equivalent Fractions
-  - Decimals & Decimal Fractions
-  - Introducing the Standard Multiplication Algorithm
-  - Extending the Standard Multiplication Algorithm
-- U8:
-  - Introducing Playground Design
-  - Making Decisions
-  - Using Scale Models for Our Playground & Field
-  - Building Model Playgrounds
+  - Points, Lines, Line Segments, and Rays (6.01–6.04)
+  - Angles and Angle Measurement (6.05–6.11)
+  - Attributes of Shapes (6.12–6.16)
 
 LISD 2026–27 calendar:
 - Source: https://www.leanderisd.org/calendar

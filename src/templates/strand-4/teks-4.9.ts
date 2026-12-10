@@ -8,7 +8,7 @@ import { frequencyTable, stemAndLeaf } from '../../utils/svg'
 // TEKS 4.9 — Data analysis (strand 4)
 // 4.9A make frequency tables, dot plots, stem-and-leaf plots (readiness)
 // 4.9B solve one- and two-step problems with those displays
-// Data sets use whole numbers and fractions (lengths in eighths or fourths of an inch, like the line plots in Bridges Units 4 and 6).
+// Data sets use whole numbers and fractions (lengths in eighths or fourths of an inch, like the dot plots in Amplify Units 2 and 4).
 
 function tpl(id: string, teksCode: string, title: string, difficulty: Difficulty, answerFormat: AnswerFormat, generate: () => GeneratedProblem): ProblemTemplate {
   return { id: `4.9-${id}`, teksCode, strand: 4, title, difficulty, answerFormat, generate }

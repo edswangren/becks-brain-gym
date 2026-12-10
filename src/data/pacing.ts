@@ -1,7 +1,7 @@
 /**
- * Leander ISD 2026–27 pacing for Grade 4 math (Bridges in Mathematics, per the district Year at a Glance).
- * Source and caveats: docs/curriculum.md (keep the two in sync). Dates are estimates: LISD publishes the
- * unit order by nine weeks but no dates, and a teacher may move on a few days early or late.
+ * Leander ISD 2026–27 pacing for Grade 4 math (Amplify Desmos Math Texas, adopted by LISD June 4, 2026).
+ * Source and caveats: docs/curriculum.md (keep the two in sync). Dates are estimates: the unit order and TEKS
+ * are Amplify's, the dates are paced from lesson counts, and a teacher may move on a few days early or late.
  *
  * Every function here is pure and takes `today`; nothing reads the clock.
  * Dates are compared as local calendar days ('YYYY-MM-DD'), so time of day and time zone never matter.
@@ -14,7 +14,7 @@
  *      when new material shows up in class. A break inside a module (fall break, inside Unit 4) keeps that
  *      module current: it resumes next.
  *   4. Otherwise today is in a gap (a weekend between units, winter break between Units 4 and 5, spring
- *      break between Units 6 and 7): the next module to start. If no module starts later, the last module
+ *      break between Unit 6 and STAAR review): the next module to start. If no module starts later, the last module
  *      stays current.
  *
  * Status of one standard (getPacingStatus), first match wins:
@@ -22,19 +22,21 @@
  *   'next'  it is in the module after the current one
  *   'done'  it was in an earlier module (or the year is over)
  *   'later' everything else
- * Standards repeat across modules (4.5A is in most units), which is why the order above matters.
+ * Standards repeat across modules (4.8C is in most units), which is why the order above matters.
  */
 
 /** A local calendar day, 'YYYY-MM-DD'. */
 export type IsoDate = string
 
 export interface PacingModule {
-  /** Bridges unit number, 1–8. (The app calls each a "module"; the kid-facing label is "Unit N".) */
+  /** Amplify unit number, 1–6, then 7 for STAAR review. (The app calls each a "module"; the kid-facing label is "Unit N".) */
   id: number
   /** Official unit title. */
   title: string
   /** What Beck would call it. */
   kidTitle: string
+  /** A review block, not a curriculum unit: labeled `brand.pacing.reviewLabel` instead of "Unit N". */
+  review?: boolean
   start: IsoDate
   end: IsoDate
   /** TEKS student-expectation codes, expanded (e.g. '4.6A', '4.6B', ...). */
@@ -85,73 +87,68 @@ export const schoolYear: { label: string; firstDay: IsoDate; lastDay: IsoDate; b
   ],
 }
 
-// LISD places two units in each nine weeks and gives no dates. Each nine weeks is split in half by school
-// days, with semester 1 ending at winter break and the 3rd nine weeks ending before spring break.
-// Personal Financial Literacy (4.10A–E) floats ("1st, 2nd or 3rd nine weeks"), so it is in no unit.
+// Units are Amplify Desmos Math Texas, Grade 4: 6 units, 104 lessons, TEKS per lesson from Amplify's IMRA scope
+// and sequence. Neither Amplify nor LISD publishes dates, so each unit gets one school day per lesson plus a
+// pre-unit check, sub-unit quizzes, and an end-of-unit test. At that pace Units 1–4 fill semester 1 and Units
+// 5–6 end at spring break. STAAR review on the readiness standards fills the rest of the year.
 export const pacingModules: PacingModule[] = [
   {
     id: 1,
-    title: 'Multiplicative Thinking',
-    kidTitle: 'Times Thinking',
+    title: 'Fraction Equivalence and Comparison',
+    kidTitle: 'Equal & Compare Fractions',
     start: '2026-08-12',
-    end: '2026-09-10',
-    teks: teks('4.4D', '4.4F', '4.4H', '4.5A–B', '4.8A–C'),
+    end: '2026-09-08',
+    teks: teks('4.3A–D', '4.3G'),
   },
   {
     id: 2,
-    title: 'Multi-Digit Multiplication & Early Division',
-    kidTitle: 'Multiply & Divide',
-    start: '2026-09-11',
-    end: '2026-10-14',
-    teks: teks('4.2A–B', '4.4B–F', '4.4H', '4.5A–D', '4.8A'),
+    title: 'Extending Operations to Fractions',
+    kidTitle: 'Add & Subtract Fractions',
+    start: '2026-09-09',
+    end: '2026-09-25',
+    teks: teks('4.3A–B', '4.3E–F', '4.8C', '4.9A–B'),
   },
   {
     id: 3,
-    title: 'Fractions & Decimals',
-    kidTitle: 'Fractions & Decimals',
-    start: '2026-10-15',
-    end: '2026-11-13',
-    teks: teks('4.2A–B', '4.2E–H', '4.3A–G'),
+    title: 'From Hundredths to One Billion',
+    kidTitle: 'Hundredths to a Billion',
+    start: '2026-09-28',
+    end: '2026-11-10',
+    teks: teks('4.2A–H', '4.3G', '4.4A', '4.4G', '4.8C'),
   },
   {
     id: 4,
-    title: 'Addition, Subtraction & Measurement',
-    kidTitle: 'Add, Subtract & Measure',
-    start: '2026-11-16',
+    title: 'Mathematical Relationships and Financial Literacy',
+    kidTitle: 'Patterns, Measuring & Money',
+    start: '2026-11-11',
     end: '2026-12-18',
-    teks: teks('4.2A–D', '4.4A', '4.4G', '4.5A–B', '4.8A–C', '4.9A–B'),
+    teks: teks('4.2A', '4.4A–B', '4.4H', '4.5A–B', '4.8A–C', '4.9A–B', '4.10A–E'),
   },
   {
     id: 5,
-    title: 'Geometry & Measurement',
-    kidTitle: 'Angles & Shapes',
+    title: 'Multiplying and Dividing Multi-Digit Numbers',
+    kidTitle: 'Multiply & Divide',
     start: '2027-01-05',
-    end: '2027-02-05',
-    teks: teks('4.4C–D', '4.5A', '4.5C–D', '4.6A–D', '4.7A–E', '4.8C'),
+    end: '2027-02-09',
+    teks: teks('4.4C–H', '4.5A', '4.5C–D', '4.8B–C'),
   },
   {
     id: 6,
-    title: 'Multiplication & Division, Data & Fractions',
-    kidTitle: 'Divide, Data & Fractions',
-    start: '2027-02-08',
+    title: 'Angles and Properties of Shapes',
+    kidTitle: 'Angles & Shapes',
+    start: '2027-02-10',
     end: '2027-03-12',
-    teks: teks('4.2E', '4.2G', '4.3A', '4.3C', '4.3E', '4.4A–H', '4.5A–B', '4.5D', '4.8A', '4.8C', '4.9A–B'),
+    teks: teks('4.6A–D', '4.7A–E'),
   },
   {
+    // Not an Amplify unit: the weeks before STAAR (late April) and after it. Readiness standards only.
     id: 7,
-    title: 'Reviewing & Extending Fractions, Decimals & Multi-Digit Multiplication',
-    kidTitle: 'Review & Level Up',
+    title: 'STAAR Review',
+    kidTitle: 'STAAR Tune-Up',
+    review: true,
     start: '2027-03-22',
-    end: '2027-04-23',
-    teks: teks('4.2B', '4.2E–H', '4.3C–D', '4.3G', '4.4C–D', '4.4G–H', '4.5A'),
-  },
-  {
-    id: 8,
-    title: 'Playground Design',
-    kidTitle: 'Playground Design',
-    start: '2027-04-27',
     end: '2027-05-27',
-    teks: teks('4.4A', '4.5C–D', '4.6C', '4.7A', '4.7C–D', '4.8A–C', '4.9A–B'),
+    teks: teks('4.2B', '4.2G', '4.3D–E', '4.4A', '4.4H', '4.5A–B', '4.5D', '4.6D', '4.7C', '4.8C', '4.9A'),
   },
 ]
 

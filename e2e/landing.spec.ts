@@ -15,22 +15,22 @@ test('landing renders with stations and no console errors', async ({ page }) => 
   await expectNoHorizontalOverflow(page, 'on landing')
 })
 
-test('class-now card on 2026-12-09 shows Add, Subtract & Measure, up next Angles & Shapes', async ({ page }) => {
+test('class-now card on 2026-12-09 shows Patterns, Measuring & Money, up next Multiply & Divide', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
   await go(page, '/')
-  const card = page.getByRole('region', { name: 'Add, Subtract & Measure' })
+  const card = page.getByRole('region', { name: 'Patterns, Measuring & Money' })
   await expect(card).toBeVisible()
   await expect(card.getByText('This week in class')).toBeVisible()
   await expect(card.getByText('Unit 4')).toBeVisible()
   await expect(card.getByText('Wrapping up')).toHaveCount(0) // Unit 4 ends Dec 18
-  await expect(card.getByText(/Up next:\s*Angles & Shapes/)).toBeVisible()
+  await expect(card.getByText(/Up next:\s*Multiply & Divide/)).toBeVisible()
   await expect(card.getByText('Estimated from the Leander ISD calendar')).toBeVisible()
 
-  // Quick starts: 3 shown, the rest behind "Show N more" (Unit 4 has 13 standards).
+  // Quick starts: 3 shown, the rest behind "Show N more" (Unit 4 has 16 standards).
   const quick = card.locator('#class-now-list').getByRole('link')
   await expect(quick).toHaveCount(3)
-  await card.getByRole('button', { name: 'Show 10 more' }).click()
-  await expect(quick).toHaveCount(13)
+  await card.getByRole('button', { name: 'Show 13 more' }).click()
+  await expect(quick).toHaveCount(16)
   await expect(card.getByRole('button', { name: 'Show fewer' })).toHaveAttribute('aria-expanded', 'true')
 
   await quick.first().click()
@@ -40,15 +40,26 @@ test('class-now card on 2026-12-09 shows Add, Subtract & Measure, up next Angles
 test('class-now card is wrapping up on 2026-12-15', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 15, 10, 0, 0))
   await go(page, '/')
-  await expect(page.getByRole('region', { name: 'Add, Subtract & Measure' }).getByText('Wrapping up')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Patterns, Measuring & Money' }).getByText('Wrapping up')).toBeVisible()
 })
 
-test('class-now card shows Angles & Shapes after winter break (2026-12-22)', async ({ page }) => {
+test('class-now card shows Multiply & Divide after winter break (2026-12-22)', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 22, 10, 0, 0))
   await go(page, '/')
-  const card = page.getByRole('region', { name: 'Angles & Shapes' })
+  const card = page.getByRole('region', { name: 'Multiply & Divide' })
   await expect(card).toBeVisible()
   await expect(card.getByText('After winter break')).toBeVisible()
+})
+
+test('class-now card shows STAAR review after spring break (2027-03-23)', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2027, 2, 23, 10, 0, 0))
+  await go(page, '/')
+  const card = page.getByRole('region', { name: 'STAAR Tune-Up' })
+  await expect(card).toBeVisible()
+  await expect(card.getByText('STAAR prep')).toBeVisible()
+  await expect(card.getByText(/Unit \d/)).toHaveCount(0)
+  await expect(card.getByText('Up next:')).toHaveCount(0) // last module
+  await expectNoHorizontalOverflow(page, 'STAAR review card')
 })
 
 test('nav reaches Workout Log and Spot Me (empty states)', async ({ page }) => {
@@ -100,8 +111,8 @@ test('every station lists all its standards, and rows open practice', async ({ p
 
 test('pacing badges on 2026-12-09', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
-  await go(page, '/strand/3')
-  await expect(page.locator('a[href="#/practice/4.8A"]')).toContainText('In class now')
-  await expect(page.locator('a[href="#/practice/4.6A"]')).toContainText('Coming up')
-  await expect(page.locator('a[href="#/practice/4.6A"]')).not.toContainText('In class now')
+  await go(page, '/strand/1')
+  await expect(page.locator('a[href="#/practice/4.4B"]')).toContainText('In class now')
+  await expect(page.locator('a[href="#/practice/4.4C"]')).toContainText('Coming up')
+  await expect(page.locator('a[href="#/practice/4.4C"]')).not.toContainText('In class now')
 })

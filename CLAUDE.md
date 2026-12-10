@@ -22,7 +22,7 @@ npx playwright install chromium webkit        # once per machine, if browsers ar
 
 ## Learning model
 
-Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per code, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the Leander ISD pacing (Bridges units, estimated dates) so Beck can warm up on what his class is doing.
+Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per code, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the Leander ISD pacing (Amplify Desmos Math Texas units, estimated dates) so Beck can warm up on what his class is doing.
 
 Beck is behind, so "Core Strength" (`#/core`) quietly rebuilds 17 Grade 3 skills ("Core" moves, Warm-Up and Workout only) that feed the Grade 4 readiness standards. Warm-Up sets on a Grade 4 code open with 1–3 stretch reps from the core moves under it, and the finish screen's "Next move" climbs core → Grade 4 Warm-Up → Workout → Beast Mode, or drops back to the weakest core move. Details: `docs/curriculum.md`.
 

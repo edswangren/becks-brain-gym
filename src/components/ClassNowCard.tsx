@@ -67,7 +67,7 @@ export default function ClassNowCard({ today }: { today: Date }) {
           {eyebrow}
         </p>
         <p className="text-xs font-bold text-ink-muted">
-          {brand.pacing.moduleLabel(current.id)}
+          {current.review ? brand.pacing.reviewLabel : brand.pacing.moduleLabel(current.id)}
           {endingSoon && <span className="text-brand-accent-ink"> · {brand.pacing.wrappingUp}</span>}
         </p>
       </div>

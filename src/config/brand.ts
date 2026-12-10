@@ -222,17 +222,18 @@ export const brand = {
       spring: 'After spring break',
     } satisfies Record<BreakId, string>,
     moduleLabel: (n: number) => `Unit ${n}`,
+    /** Label for a review block (a module with `review: true`) in place of "Unit N". */
+    reviewLabel: 'STAAR prep',
     wrappingUp: 'Wrapping up',
-    /** One short line per unit id. */
+    /** One short line per module id. */
     moduleBlurbs: {
-      1: 'Arrays, factors, primes, and “times as many.”',
-      2: 'Multiply bigger numbers and start dividing, leftovers and all.',
-      3: 'Equal fractions, comparing them, and meeting decimals.',
-      4: 'Adding and subtracting big numbers, plus measuring and line plots.',
-      5: 'Angles, protractors, shapes, symmetry, area, and perimeter.',
-      6: 'Tougher multiplying and dividing, plus fractions on line plots.',
-      7: 'Fractions, decimals, and multiplying, one more time. STAAR warm-up!',
-      8: 'Design a playground with scale models, area, and measuring!',
+      1: 'Fractions on a number line, equal fractions, and which one is bigger.',
+      2: 'Add and subtract fractions and mixed numbers, plus dot plots.',
+      3: 'Decimals, place value up to a billion, and adding and subtracting big numbers.',
+      4: '“Times as many,” number patterns, converting units, and money smarts.',
+      5: 'Multiply and divide big numbers, leftovers and all.',
+      6: 'Points, lines, rays, angles, protractors, and sorting shapes.',
+      7: 'The big lifts, one more round. Get STAAR strong!',
     } as Record<number, string>,
     quickStartLabel: 'Warm up on what your class is lifting:',
     showMore: (n: number) => `Show ${n} more`,
