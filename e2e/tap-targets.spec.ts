@@ -72,4 +72,9 @@ test('practice: typed answer, session complete, workout log, and spot me', async
   await expectTappable(page.locator('main a'), 'log link')
   await go(page, '/weak-spots')
   await expectTappable(page.locator('main a'), 'spot link')
+  await go(page, '/trophies')
+  await expectTappable(page.locator('main summary'), 'trophy shelf')
+  // Open every shelf (clicking would fight the fixed tab bar at the bottom edge; this test only measures).
+  await page.locator('main details').evaluateAll((els) => els.forEach((d) => d.setAttribute('open', '')))
+  await expectTappable(page.locator('main a'), 'trophy row')
 })

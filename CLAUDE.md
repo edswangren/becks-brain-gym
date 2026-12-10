@@ -26,6 +26,8 @@ Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized prob
 
 Beck is behind, so "Core Strength" (`#/core`) quietly rebuilds 17 Grade 3 skills ("Core" moves, Warm-Up and Workout only) that feed the Grade 4 readiness standards. Warm-Up sets on a Grade 4 code open with 1–3 stretch reps from the core moves under it, and the finish screen's "Next move" climbs core → Grade 4 Warm-Up → Workout → Beast Mode, or drops back to the weakest core move. Details: `docs/curriculum.md`.
 
+Beck likes collecting, so the Trophy Case turns sets into medals (per code and level), Core badges, effort trophies (showing up, not accuracy; nothing can be lost), and station "Champ" trophies. The finish screen shows what a set just unlocked.
+
 ## Where to change things
 
 - Kid-facing copy: `src/config/brand.ts` only. Components read strings from `brand`, including the pacing card copy and per-module blurbs.
@@ -34,6 +36,7 @@ Beck is behind, so "Core Strength" (`#/core`) quietly rebuilds 17 Grade 3 skills
 - Templates: `src/templates/strand-N/teks-4.X.ts`, each exporting `teks4XTemplates`, all wired in `src/templates/registry.ts`. Figures come from `src/utils/svg*.ts`.
 - Catalog: `src/data/teks-catalog.ts` (`readiness: true` marks the "★ Big lift" standards). Pacing calendar: `src/data/pacing.ts`.
 - Core skills: `src/data/core-skills.ts` (codes, titles, and the Grade 4 codes each `powers`); templates in `src/templates/core/`, wired in the same registry. Stretch reps: `src/data/stretch.ts`. Next move: `src/data/next-step.ts`.
+- Trophy Case (`#/trophies`): rules in `src/data/trophies.ts` (pure; derived from the workout log), copy in `brand.trophies`, art in `src/components/TrophyIcon.tsx`. Medals: 8+ on a set; bronze/silver/gold = Warm-Up/Workout/Beast Mode, one slot per level a code has templates for. `bbg-trophies` stores only the ids Beck has seen (for "New!" tags and the tab dot), so changing a rule re-derives everything and never strips history, but renaming a trophy id re-marks it new.
 - Curriculum facts (TEKS source, readiness standards, core skills, STAAR item formats and reference sheet, where the pacing dates came from): `docs/curriculum.md`. Read it before writing problems or changing pacing.
 
 ## Gotchas

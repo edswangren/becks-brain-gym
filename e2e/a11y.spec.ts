@@ -69,6 +69,9 @@ test('practice: typed with figure, feedback, and session complete', async ({ pag
   await expectNoSeriousViolations(page, 'workout log')
   await go(page, '/weak-spots')
   await expectNoSeriousViolations(page, 'spot me')
+  await go(page, '/trophies')
+  await expect(page.getByText('New!').first()).toBeVisible()
+  await expectNoSeriousViolations(page, 'trophy case with new trophies')
 })
 
 test('print worksheet', async ({ page }) => {
@@ -82,4 +85,6 @@ test('empty states', async ({ page }) => {
   await expectNoSeriousViolations(page, 'empty log')
   await go(page, '/weak-spots')
   await expectNoSeriousViolations(page, 'empty spot me')
+  await go(page, '/trophies')
+  await expectNoSeriousViolations(page, 'empty trophy case')
 })

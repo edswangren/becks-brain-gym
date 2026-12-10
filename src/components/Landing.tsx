@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { strands, getStandardByCode } from '../data/teks-catalog'
-import { hasTemplates } from '../templates/registry'
+import { hasTemplates, hasLevel } from '../templates/registry'
 import { getAllProgress } from '../store/progress'
 import { getSessions, type Session } from '../store/sessions'
 import { brand, pick } from '../config/brand'
@@ -10,6 +10,7 @@ import Mascot from './Mascot'
 import Plate from './Plate'
 import ClassNowCard from './ClassNowCard'
 import CoreStationCard from './CoreStationCard'
+import { earnedTrophyIds } from '../data/trophies'
 
 /** Consecutive days (ending today or yesterday) with at least one finished set. */
 function dayStreak(sessions: Session[]): number {
@@ -31,6 +32,7 @@ export default function Landing() {
   const [today] = useState(() => new Date())
   const streak = dayStreak(sessions)
   const last = sessions.at(-1)
+  const trophies = earnedTrophyIds(sessions, hasLevel).size
 
   return (
     <div>
@@ -51,6 +53,16 @@ export default function Landing() {
               <ul className="mt-4 flex flex-wrap gap-2 text-sm font-bold">
                 <li className="rounded-full bg-ink/30 px-3 py-1">{brand.ui.heroWorkouts(sessions.length)}</li>
                 {streak > 0 && <li className="rounded-full bg-ink/30 px-3 py-1">{brand.ui.heroStreak(streak)}</li>}
+                {trophies > 0 && (
+                  <li>
+                    <Link
+                      to="/trophies"
+                      className="inline-flex items-center min-h-11 -my-2 rounded-full bg-ink/30 px-3 underline-offset-4 hover:underline"
+                    >
+                      {brand.trophies.heroChip(trophies)}
+                    </Link>
+                  </li>
+                )}
               </ul>
             )}
             {last && hasTemplates(last.teksCode) && (

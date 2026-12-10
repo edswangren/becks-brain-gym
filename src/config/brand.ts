@@ -7,6 +7,7 @@
  */
 import type { AnswerFormat, Difficulty } from '../templates/types'
 import type { BreakId } from '../data/pacing'
+import type { EffortId } from '../data/trophies'
 
 export const brand = {
   kidName: 'Beckham',
@@ -278,6 +279,50 @@ export const brand = {
     nextApplySub: 'Your core is ready. Put it to work!',
     /** Spot Me: link from a weak 4th-grade move to the core skill under it. */
     spotCore: (title: string) => `Core move: ${title}`,
+  },
+
+  /** Trophy Case (src/data/trophies.ts). Nothing here can be lost, so no copy talks about losing. */
+  trophies: {
+    nav: 'Trophies',
+    navNew: (n: number) => `${n} new`,
+    title: 'Trophy Case',
+    intro: 'Every set can win something. Collect them all!',
+    count: (earned: number, total: number) => `${earned} of ${total} trophies`,
+    heroChip: (n: number) => (n === 1 ? '🏆 1 trophy' : `🏆 ${n} trophies`),
+    newTag: 'New!',
+    earned: 'earned',
+    notYet: 'not yet',
+    bigWinsTitle: 'Big wins',
+    medalsTitle: 'Medals',
+    medalsIntro: 'Score 8 or more on a set to win a medal.',
+    tierNames: { bronze: 'Bronze', silver: 'Silver', gold: 'Gold' },
+    /** Legend, by tier: the level that earns it. */
+    tierRule: (level: string) => `8+ on ${level}`,
+    coreBadge: 'Core badge',
+    coreBadgeRule: '8+ on any level',
+    stationCount: (earned: number, total: number) => `${earned} of ${total}`,
+    medalName: (tier: string, title: string) => `${tier} medal: ${title}`,
+    coreBadgeName: (title: string) => `Core badge: ${title}`,
+    championName: (station: string) => `${station} Champ`,
+    championClue: (station: string) => `Win a bronze on every move in ${station}.`,
+    coreChampionClue: 'Win every Core badge.',
+    effort: {
+      'first-set': { name: 'Day One', clue: 'Finish your first set.' },
+      'sets-10': { name: 'Gym Regular', clue: 'Finish 10 sets.' },
+      'sets-25': { name: 'Iron Brain', clue: 'Finish 25 sets.' },
+      'sets-50': { name: 'Half-Century', clue: 'Finish 50 sets.' },
+      'sets-100': { name: 'Century Club', clue: 'Finish 100 sets.' },
+      perfect: { name: 'Flawless', clue: 'Get 10 out of 10 on a set.' },
+      'perfect-solo': { name: 'No Spotter Needed', clue: 'Get 10 out of 10 without opening a spot.' },
+      'beast-try': { name: 'Beast Unleashed', clue: 'Finish a Beast Mode set. Any score counts!' },
+      comeback: { name: 'Comeback Kid', clue: 'Score 8 or more on a move where you once had 5 or less.' },
+      'week-3': { name: 'Three-Day Week', clue: 'Work out on 3 different days in one week.' },
+      'week-5': { name: 'Five-Day Week', clue: 'Work out on 5 different days in one week.' },
+      explorer: { name: 'Gym Explorer', clue: 'Finish a set at all 5 stations.' },
+    } satisfies Record<EffortId, { name: string; clue: string }>,
+    /** Finish screen. */
+    unlockedTitle: (n: number) => (n === 1 ? 'Trophy unlocked!' : `${n} trophies unlocked!`),
+    seeCase: 'See your Trophy Case',
   },
 }
 

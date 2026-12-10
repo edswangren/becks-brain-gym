@@ -55,3 +55,8 @@ export function getAllTeksCodes(): string[] {
 export function getAllTemplates(): ProblemTemplate[] {
   return allTemplates
 }
+
+/** True if a code has templates at this level (core skills have no Beast Mode, some Grade 4 codes lack one). */
+export function hasLevel(teksCode: string, difficulty: Difficulty): boolean {
+  return getTemplatesForTeks(teksCode, difficulty).length > 0
+}

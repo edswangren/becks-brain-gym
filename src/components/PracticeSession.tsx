@@ -5,10 +5,12 @@ import AnswerInput from './AnswerInput'
 import ChoiceAnswer from './ChoiceAnswer'
 import FeedbackBanner from './FeedbackBanner'
 import DifficultySelector from './DifficultySelector'
-import { getTemplatesForTeks, hasTemplates } from '../templates/registry'
+import { getTemplatesForTeks, hasTemplates, hasLevel } from '../templates/registry'
 import { checkAnswer } from '../templates/validator'
 import { recordSession, recordReps, getProgress, getAccuracy } from '../store/progress'
-import { saveSession, type Mistake } from '../store/sessions'
+import { saveSession, getSessions, type Mistake } from '../store/sessions'
+import { newTrophies, type Trophy } from '../data/trophies'
+import TrophyUnlocked from './TrophyUnlocked'
 import { getStandardByCode, getStrandForCode } from '../data/teks-catalog'
 import type { Difficulty, GeneratedProblem } from '../templates/types'
 import { brand, pick } from '../config/brand'
@@ -30,8 +32,6 @@ const CORE_LEVELS: readonly Difficulty[] = ['easy', 'medium']
 
 /** A generated problem plus the template that made it and the code it practices (a core skill on stretch reps). */
 type SessionProblem = GeneratedProblem & { templateId: string; code: string; stretch: boolean }
-
-const hasLevel = (code: string, d: Difficulty) => getTemplatesForTeks(code, d).length > 0
 
 /** A set of 10: a Warm-Up set on a Grade 4 standard opens with stretch reps from its core skills (src/data/stretch.ts). */
 function generateProblems(teksCode: string, difficulty: Difficulty): SessionProblem[] {
@@ -106,6 +106,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
   const [finished, setFinished] = useState(false)
   const [results, setResults] = useState<boolean[]>([])
   const [priorBest, setPriorBest] = useState(0)
+  const [won, setWon] = useState<Trophy[]>([])
   const mistakesRef = useRef<Mistake[]>([])
   const repsRef = useRef<{ code: string; correct: boolean }[]>([])
   const [today] = useState(() => new Date())
@@ -124,35 +125,35 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
 
   const standard = getStandardByCode(teksCode)
 
-  // Save session when finished
-  useEffect(() => {
-    if (finished && !savedRef.current) {
-      savedRef.current = true
-      // The standard's own stats count only its own reps; stretch reps count toward their core skills.
-      const reps = repsRef.current
-      const tally = new Map<string, { n: number; right: number }>()
-      for (const r of reps) {
-        const t = tally.get(r.code) ?? { n: 0, right: 0 }
-        t.n++
-        if (r.correct) t.right++
-        tally.set(r.code, t)
-      }
-      const own = tally.get(teksCode) ?? { n: 0, right: 0 }
-      recordSession(teksCode, difficulty, own.n, own.right, score)
-      for (const [code, t] of tally) {
-        if (code !== teksCode) recordReps(code, 'easy', t.n, t.right)
-      }
-      saveSession({
-        reps,
-        teksCode,
-        difficulty,
-        totalProblems: TOTAL_PROBLEMS,
-        correct: score,
-        mistakes: mistakesRef.current,
-        hintsUsed: Array.from({ length: TOTAL_PROBLEMS }, (_, i) => !!hintsRef.current[i]),
-      })
+  /** Record the finished set (progress, core reps, workout log) and return the trophies it won. */
+  const saveSet = useCallback((): Trophy[] => {
+    if (savedRef.current) return []
+    savedRef.current = true
+    // The standard's own stats count only its own reps; stretch reps count toward their core skills.
+    const reps = repsRef.current
+    const tally = new Map<string, { n: number; right: number }>()
+    for (const r of reps) {
+      const t = tally.get(r.code) ?? { n: 0, right: 0 }
+      t.n++
+      if (r.correct) t.right++
+      tally.set(r.code, t)
     }
-  }, [finished, teksCode, difficulty, score])
+    const own = tally.get(teksCode) ?? { n: 0, right: 0 }
+    recordSession(teksCode, difficulty, own.n, own.right, score)
+    for (const [code, t] of tally) {
+      if (code !== teksCode) recordReps(code, 'easy', t.n, t.right)
+    }
+    saveSession({
+      reps,
+      teksCode,
+      difficulty,
+      totalProblems: TOTAL_PROBLEMS,
+      correct: score,
+      mistakes: mistakesRef.current,
+      hintsUsed: Array.from({ length: TOTAL_PROBLEMS }, (_, i) => !!hintsRef.current[i]),
+    })
+    return newTrophies(getSessions(), hasLevel)
+  }, [teksCode, difficulty, score])
 
   const handleSubmit = useCallback(
     (answer: string) => {
@@ -182,18 +183,20 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
     if (currentIndex + 1 >= TOTAL_PROBLEMS) {
       // Read the PR before this set is recorded so the scoreboard can celebrate a new one.
       setPriorBest(getProgress(teksCode)?.bestStreak ?? 0)
+      setWon(saveSet())
       setFinished(true)
     } else {
       setCurrentIndex((i) => i + 1)
       setFeedback(null)
     }
-  }, [currentIndex, teksCode])
+  }, [currentIndex, teksCode, saveSet])
 
   const handleRestart = useCallback(() => {
     setCurrentIndex(0)
     setFeedback(null)
     setScore(0)
     setFinished(false)
+    setWon([])
     setResults([])
     mistakesRef.current = []
     repsRef.current = []
@@ -272,6 +275,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
           </p>
           <p className="text-xl font-bold mt-4 text-balance">{msg}</p>
           {!newPr && best > 0 && <p className="text-ink-muted mt-1">{brand.ui.prLabel(best, TOTAL_PROBLEMS)}</p>}
+          {won.length > 0 && <TrophyUnlocked trophies={won} />}
           {step && <NextStepCard step={step} teksCode={teksCode} />}
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <button

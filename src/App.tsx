@@ -5,6 +5,7 @@ import TopicList from './components/TopicList'
 import SessionHistory from './components/SessionHistory'
 import WeakSpots from './components/WeakSpots'
 import CoreStation from './components/CoreStation'
+import TrophyCase from './components/TrophyCase'
 
 // Practice and print pull in KaTeX (~270 kB); load them on first visit so the landing page stays light.
 const router = createHashRouter([
@@ -27,6 +28,7 @@ const router = createHashRouter([
       },
       { path: 'history', element: <SessionHistory /> },
       { path: 'weak-spots', element: <WeakSpots /> },
+      { path: 'trophies', element: <TrophyCase /> },
     ],
   },
 ])

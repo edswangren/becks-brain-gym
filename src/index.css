@@ -32,6 +32,11 @@
   --feedback-correct: #157a45;
   --feedback-wrong: #b3441a;       /* warm orange-red, gentler than alarm red */
 
+  /* Trophy Case medals (src/components/TrophyIcon.tsx): fills only, always outlined in --ink.
+     Gold medals and cups use --brand-accent. */
+  --medal-bronze: #d08a4e;
+  --medal-silver: #c5c9d4;         /* Titans silver */
+
   /* problem figures (src/utils/svg.ts); lines/text use currentColor */
   --figure-fill: #c3c8ef;
 
@@ -91,6 +96,9 @@
   --color-surface-muted: var(--surface-muted);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+
+  --color-medal-bronze: var(--medal-bronze);
+  --color-medal-silver: var(--medal-silver);
 
   --color-correct: var(--feedback-correct);
   --color-wrong: var(--feedback-wrong);

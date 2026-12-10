@@ -1,6 +1,10 @@
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { brand } from '../config/brand'
+import { getSessions } from '../store/sessions'
+import { getSeenTrophies } from '../store/trophies'
+import { earnedTrophyIds } from '../data/trophies'
+import { hasLevel } from '../templates/registry'
 import Mascot from './Mascot'
 
 function DumbbellIcon() {
@@ -34,14 +38,46 @@ function SpotIcon() {
   )
 }
 
+function TrophyNavIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor" fillOpacity="0.25" />
+      <path d="M7 6H4.5c0 3 1.2 4.5 3.2 5M17 6h2.5c0 3-1.2 4.5-3.2 5M12 14v4M8 20.5h8" />
+    </svg>
+  )
+}
+
 const navItems = [
   { to: '/', label: brand.ui.navHome, icon: <DumbbellIcon />, end: true },
   { to: '/history', label: brand.ui.navHistory, icon: <ClipboardIcon />, end: false },
   { to: '/weak-spots', label: brand.ui.navWeakSpots, icon: <SpotIcon />, end: false },
+  { to: '/trophies', label: brand.trophies.nav, icon: <TrophyNavIcon />, end: false },
 ]
+
+/** Earned trophies Beck hasn't opened the Trophy Case to see yet. */
+function unseenTrophies(): number {
+  const seen = getSeenTrophies()
+  let n = 0
+  for (const id of earnedTrophyIds(getSessions(), hasLevel)) if (!seen.has(id)) n++
+  return n
+}
+
+/** Gold dot on the Trophies tab when there is something new. */
+function NewDot({ n }: { n: number }) {
+  if (n === 0) return null
+  return <span className="absolute -top-1 -right-2 w-3 h-3 rounded-full bg-brand-accent ring-2 ring-ink" aria-hidden="true" data-testid="trophy-dot" />
+}
+
+/** The same news for screen readers, read after the tab's label. */
+function NewCount({ n }: { n: number }) {
+  return n > 0 ? <span className="sr-only">{brand.trophies.navNew(n)}</span> : null
+}
 
 export default function Layout() {
   const { pathname } = useLocation()
+  // Recomputed on every page change (Layout re-renders with the location), so a set's new trophies light the dot.
+  // The Trophy Case marks them seen once it opens, so hide the dot there.
+  const unseen = pathname === '/trophies' ? 0 : unseenTrophies()
 
   // Hash routing keeps scroll position between pages; start each page at the top.
   useEffect(() => {
@@ -56,7 +92,7 @@ export default function Layout() {
             <span className="w-11 h-11 rounded-full bg-surface-card grid place-items-center shrink-0 overflow-hidden">
               <Mascot variant="head" className="w-10 h-10 translate-x-0.5" />
             </span>
-            <span className="font-display text-2xl leading-none tracking-wide">{brand.siteName}</span>
+            <span className="font-display text-2xl leading-none tracking-wide whitespace-nowrap">{brand.siteName}</span>
           </Link>
           <nav aria-label={brand.ui.navLabel} className="hidden md:flex ml-auto gap-1">
             {navItems.map((n) => (
@@ -70,8 +106,12 @@ export default function Layout() {
                   }`
                 }
               >
-                {n.icon}
-                {n.label}
+                {/* Labels only: with icons, four tabs and the logo overflow the content-width bar. */}
+                <span className="relative whitespace-nowrap">
+                  {n.label}
+                  {n.to === '/trophies' && <NewDot n={unseen} />}
+                </span>
+                {n.to === '/trophies' && <NewCount n={unseen} />}
               </NavLink>
             ))}
           </nav>
@@ -91,7 +131,7 @@ export default function Layout() {
         aria-label={brand.ui.navLabel}
         className="no-print md:hidden fixed bottom-0 inset-x-0 z-20 bg-surface-card border-t-2 border-surface-muted pb-[env(safe-area-inset-bottom)]"
       >
-        <ul className="grid grid-cols-3">
+        <ul className="grid grid-cols-4">
           {navItems.map((n) => (
             <li key={n.to}>
               <NavLink
@@ -106,8 +146,12 @@ export default function Layout() {
                 {({ isActive }) => (
                   <>
                     {isActive && <span className="absolute top-0 inset-x-6 h-1 rounded-b-full bg-brand-accent" aria-hidden="true" />}
-                    {n.icon}
-                    {n.label}
+                    <span className="relative">
+                      {n.icon}
+                      {n.to === '/trophies' && <NewDot n={unseen} />}
+                    </span>
+                    <span className="leading-tight text-center">{n.label}</span>
+                    {n.to === '/trophies' && <NewCount n={unseen} />}
                   </>
                 )}
               </NavLink>
