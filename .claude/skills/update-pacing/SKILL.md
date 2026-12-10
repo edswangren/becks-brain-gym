@@ -58,4 +58,4 @@ npm run e2e -- e2e/landing.spec.ts
 
 Then check it in the browser. `npm run dev` uses the real clock, so today's Landing card should show the module the parent described, and topic rows should show the badges. For other dates, add a case to `e2e/landing.spec.ts`, which pins the clock with Playwright's `page.clock`, or temporarily pass a fixed `today` in `Landing.tsx` and revert it afterward.
 
-Report to the parent: the module the app now shows for today, what comes next and about when, and the source of each date. Ship with `/ship` when asked.
+Report to the parent: the module the app now shows for today, what comes next and about when, and the source of each date. Ship with `/deploy` when asked.

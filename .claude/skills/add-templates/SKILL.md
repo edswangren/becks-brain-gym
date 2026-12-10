@@ -79,4 +79,4 @@ The problems are random, so run it two or three times for a new template. If you
 npm test && npm run lint && npm run build && npm run e2e
 ```
 
-Report to the parent: the codes touched, the templates added or changed per difficulty, two or three example problems pasted from the dump, and anything you were unsure about. Don't commit or push unless asked. Shipping goes through `/ship`.
+Report to the parent: the codes touched, the templates added or changed per difficulty, two or three example problems pasted from the dump, and anything you were unsure about. Don't commit or push unless asked. Shipping goes through `/deploy`.

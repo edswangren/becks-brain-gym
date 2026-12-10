@@ -53,13 +53,13 @@ Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized prob
 ## Workflow
 
 - The parent's flow is implement, then test (unit and E2E), then push. Never push untested work.
-- Pushing to `main` deploys to https://edswangren.github.io/becks-brain-gym/, which Beck uses. Use `/ship` for it.
+- Pushing to `main` deploys to https://edswangren.github.io/becks-brain-gym/, which Beck uses. Use `/deploy` for it.
 
 ## Skills and rules
 
 - `/add-templates`: add or fix templates for a TEKS code, with a sample-dump review.
 - `/update-pacing`: new school year, or Beck's class is ahead of or behind the calendar.
-- `/ship`: verify, commit, push, and check the deploy. Run it only when asked.
+- `/deploy`: verify, commit, push, and check the deploy. Run it only when asked.
 - `/new-grade`: add grade 5 next year.
 - `.claude/rules/templates.md` loads for `src/templates/**` and `src/utils/**`. `.claude/rules/ui-and-copy.md` loads for components, config, and `index.css`.
 

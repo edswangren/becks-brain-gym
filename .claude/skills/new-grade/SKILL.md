@@ -64,4 +64,4 @@ Facts that shape the design:
 - Generalize `src/__tests__/templates.test.ts`. The "five Grade 4 strands" catalog test becomes per grade. The rest of the harness already loops over every registered template.
 - Add unit tests for grade parsing, redirects (grade from the code prefix), and the stored-grade fallback.
 - E2E: update the route paths in `e2e/`. Add flows for switching grades, an old bookmark redirect, and grade 4 progress still showing after the upgrade (seed `bbg-progress` in localStorage before load).
-- `npm test`, `npm run lint`, `npm run build`, and `npm run e2e` all pass. Then use `/ship` when the parent asks.
+- `npm test`, `npm run lint`, `npm run build`, and `npm run e2e` all pass. Then use `/deploy` when the parent asks.

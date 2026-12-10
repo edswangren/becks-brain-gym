@@ -1,5 +1,5 @@
 ---
-name: ship
+name: deploy
 description: Verify everything (unit tests, lint, build, E2E), commit, and push to main, which deploys Beck's Brain Gym to GitHub Pages. Then watch the Actions run and check the live site. Use only when the parent asks to ship, deploy, publish, or push.
 disable-model-invocation: true
 argument-hint: "[optional commit message]"
