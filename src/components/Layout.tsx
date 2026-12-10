@@ -49,7 +49,7 @@ function TrophyNavIcon() {
 
 const navItems = [
   { to: '/', label: brand.ui.navHome, icon: <DumbbellIcon />, end: true },
-  { to: '/history', label: brand.ui.navHistory, icon: <ClipboardIcon />, end: false },
+  { to: '/history', label: brand.ui.navHistory, short: brand.ui.navHistoryShort, icon: <ClipboardIcon />, end: false },
   { to: '/weak-spots', label: brand.ui.navWeakSpots, icon: <SpotIcon />, end: false },
   { to: '/trophies', label: brand.trophies.nav, icon: <TrophyNavIcon />, end: false },
 ]
@@ -150,7 +150,7 @@ export default function Layout() {
                       {n.icon}
                       {n.to === '/trophies' && <NewDot n={unseen} />}
                     </span>
-                    <span className="leading-tight text-center">{n.label}</span>
+                    <span className="leading-tight text-center">{n.short ?? n.label}</span>
                     {n.to === '/trophies' && <NewCount n={unseen} />}
                   </>
                 )}

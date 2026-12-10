@@ -65,7 +65,7 @@ test('class-now card shows STAAR review after spring break (2027-03-23)', async 
 test('nav reaches Workout Log and Spot Me (empty states)', async ({ page }) => {
   await go(page, '/')
   const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true })
-  await nav.getByRole('link', { name: 'Workout Log' }).click()
+  await nav.getByRole('link', { name: /^(Workout )?Log$/ }).click()
   await expect(page.getByRole('heading', { name: 'Workout Log' })).toBeVisible()
   await expect(page.getByText('No workouts yet.')).toBeVisible()
   await nav.getByRole('link', { name: 'Spot Me' }).click()

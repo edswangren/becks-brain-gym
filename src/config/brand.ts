@@ -154,6 +154,8 @@ export const brand = {
   ui: {
     navHome: 'Gym',
     navHistory: 'Workout Log',
+    /** Phone tab bar: four tabs share the width, so the short label. */
+    navHistoryShort: 'Log',
     navWeakSpots: 'Spot Me',
     navLabel: 'Main',
     homeLinkLabel: "Beck's Brain Gym home",

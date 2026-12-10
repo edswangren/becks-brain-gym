@@ -32,7 +32,7 @@ test('workout log, spot me, landing, and station badges populate after a set and
   await expectNoHorizontalOverflow(page, 'on session complete')
 
   const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true })
-  await nav.getByRole('link', { name: 'Workout Log' }).click()
+  await nav.getByRole('link', { name: /^(Workout )?Log$/ }).click()
   const row = page.getByRole('row').filter({ hasText: '4.4D' })
   await expect(row).toHaveCount(1)
   await expect(row).toContainText('Multiply')
