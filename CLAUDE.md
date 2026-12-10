@@ -1,0 +1,66 @@
+# Beck's Brain Gym
+
+4th-grade Texas TEKS math practice for Beckham ("Beck") at Anderson Mill Elementary (Round Rock ISD). Sibling of Max's app in `../tx-teks-tutoring`.
+
+The repo is public. The only personal details allowed in code, copy, commits, or docs are the ones already approved: first name and nickname (Beckham, Beck), school (Anderson Mill Elementary, Round Rock ISD), mascot (Armadillos), and colors (blue and yellow). No last name, teacher names, photos, addresses, real scores, or other details the parent mentions in chat.
+
+## Commands
+
+```bash
+npm run dev                                   # http://localhost:5173/becks-brain-gym/ (base path required)
+npm test                                      # all unit tests (vitest run), a few seconds
+npx vitest run src/__tests__/pacing.test.ts   # one file
+npx vitest run -t "4.7"                       # tests whose name contains 4.7
+npm run lint                                  # eslint
+npm run build                                 # tsc -b && vite build -> dist/ (also the typecheck)
+npm run preview                               # serve dist/ at http://localhost:4173/becks-brain-gym/
+npm run e2e                                   # Playwright, all projects (desktop + mobile Chromium, mobile WebKit)
+npm run e2e -- e2e/landing.spec.ts --project=desktop-chromium   # one spec, one browser
+npm run e2e:headed                            # watch it run; e2e:ui and e2e:report also exist
+npx playwright install chromium webkit        # once per machine, if browsers are missing
+```
+
+## Learning model
+
+Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized problem templates at three difficulties (kid-facing: Warm-Up, Workout, Beast Mode; easy is the default). A set is 10 reps. Progress, the workout log, and weak spots (per template, by error rate) live in localStorage. Any topic prints as a worksheet with an answer key (`#/print/4.3D?d=easy&n=20`). On top of that, the "class now" card and topic badges follow the RRISD pacing calendar so Beck can warm up on what his class is doing.
+
+## Where to change things
+
+- Kid-facing copy: `src/config/brand.ts` only. Components read strings from `brand`, including the pacing card copy and per-module blurbs.
+- Colors: CSS tokens in `:root` of `src/index.css`; Tailwind utilities come from them (`bg-brand-primary`, `text-strand-3-ink`). Strand classes are mapped in `src/config/strand-styles.ts`.
+- Mascot: Dillo, `src/components/Dillo.tsx`, colored by `--dillo-*` tokens. `public/favicon.svg` is a hand-copied head with hardcoded colors; update both together.
+- Templates: `src/templates/strand-N/teks-4.X.ts`, each exporting `teks4XTemplates`, all wired in `src/templates/registry.ts`. Figures come from `src/utils/svg*.ts`.
+- Catalog: `src/data/teks-catalog.ts`. Pacing calendar: `src/data/pacing.ts`.
+- Curriculum facts (TEKS source, readiness standards, STAAR item formats and reference sheet, where the pacing dates came from): `docs/curriculum.md`. Read it before writing problems or changing pacing.
+
+## Gotchas
+
+- localStorage: every key goes through `storageKey()` and gets the `bbg-` prefix (`bbg-progress`, `bbg-sessions`). Renaming a key, changing the prefix, or changing a stored shape without a migration in the store's `load()` wipes Beck's progress. The stores carry `version: 1`; bump it and migrate. Progress is keyed by TEKS code and weak spots by template `id`, so renaming either orphans history.
+- Dates: everything in `pacing.ts` is a pure function of a `today: Date` argument and compares local `YYYY-MM-DD` strings. Never read the clock there. Components read it once (`useState(() => new Date())`) and pass it down. Unit tests build fixed dates (`new Date(2026, 11, 9, 12)`); E2E pins the browser clock with Playwright's `page.clock`. `pacing.test.ts` hardcodes the current school year's dates, so it changes with the calendar.
+- GitHub Pages: the site lives under `/becks-brain-gym/`, so `vite.config.ts` has `base: '/becks-brain-gym/'`; it must match the repo name. The app uses `createHashRouter` on purpose. Pages has no SPA fallback, so `BrowserRouter` deep links would 404. Links use router paths (`/practice/4.2A`); never hardcode the base path.
+- Tailwind v4 only sees literal class names. Build them from a lookup like `strand-styles.ts`, not `` `bg-strand-${id}` ``.
+- `npm run build` runs `tsc -b` with `noUnusedLocals`; an unused import fails the build (and CI) even when tests pass.
+- Unit tests are only `src/**/*.test.{ts,tsx}` (the `test.include` in `vite.config.ts`). Playwright specs live in `e2e/`. E2E builds its own bundle with `--mode test` into `dist-e2e/` and serves it on port 4317. In that mode only, `PracticeSession` exposes the answer as `data-test-*` attributes for the specs. Keep that hook behind `import.meta.env.MODE === 'test'`.
+
+## Testing
+
+- `src/__tests__/templates.test.ts` covers every registered template on its own: 50 generations each, the correct answer passes `checkAnswer`, the multiple-choice contract, well-formed SVG, `strand`/`teksCode` matching the catalog, and an easy template for every code. New templates need no harness edits. Put template-specific checks in a `teks-*.test.ts` file.
+- `e2e/practice-all.spec.ts` plays a full set for every catalog code at every difficulty, on phone and desktop: figures fit, no sideways scroll, and the right answer is accepted. It also covers new templates automatically. Its known-issues list holds template ids the content work still owes fixes; remove an entry when you fix that template.
+- Before pushing, all four pass: `npm test`, `npm run lint`, `npm run build`, `npm run e2e`.
+- CI (`.github/workflows/deploy.yml`) runs `npm ci`, `npx vitest run`, and `npm run build` on every push to `main`. A failure blocks the deploy. E2E runs only locally.
+- Check UI changes yourself in a browser at phone width (375px) and desktop. Don't ask the parent to verify.
+
+## Workflow
+
+- The parent's flow is implement, then test (unit and E2E), then push. Never push untested work.
+- Pushing to `main` deploys to https://edswangren.github.io/becks-brain-gym/, which Beck uses. Use `/ship` for it.
+
+## Skills and rules
+
+- `/add-templates`: add or fix templates for a TEKS code, with a sample-dump review.
+- `/update-pacing`: new school year, or Beck's class is ahead of or behind the calendar.
+- `/ship`: verify, commit, push, and check the deploy. Run it only when asked.
+- `/new-grade`: add grade 5 next year.
+- `.claude/rules/templates.md` loads for `src/templates/**` and `src/utils/**`. `.claude/rules/ui-and-copy.md` loads for components, config, and `index.css`.
+
+<!-- Maintainer: keep this file under ~100 lines. Facts readable from the code don't belong here; put procedures in skills and file-specific rules in .claude/rules/. -->

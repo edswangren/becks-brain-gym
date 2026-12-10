@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.local
+*.log
+.DS_Store
+
+# Playwright
+dist-e2e/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Claude Code personal files (team settings in .claude/settings.json are committed)
+.claude/settings.local.json
+CLAUDE.local.md

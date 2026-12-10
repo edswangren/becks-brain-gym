@@ -1,0 +1,254 @@
+/**
+ * All kid-facing branding and copy lives here.
+ * A theming pass should only need to edit this file (copy) and src/index.css (colors).
+ *
+ * Concept: a GYM for your brain. Problems are "reps", a session is a "set", strands are "stations",
+ * best score is a "PR". Mascot: Dillo, an original cartoon armadillo gym buddy (src/components/Dillo.tsx).
+ */
+import type { AnswerFormat, Difficulty } from '../templates/types'
+import type { BreakId } from '../data/pacing'
+
+export const brand = {
+  kidName: 'Beckham',
+  kidNickname: 'Beck',
+  siteName: "Beck's Brain Gym",
+  gradeLabel: 'Grade 4 TEKS',
+  tagline: 'Pick a station. Do your reps. Get brain\u2011strong.',
+
+  mascot: {
+    name: 'Dillo',
+    /** Alt text for the mascot illustration. */
+    alt: 'Dillo the armadillo, wearing a yellow headband and lifting a dumbbell',
+  },
+
+  school: {
+    name: 'Anderson Mill Elementary',
+    mascot: 'Armadillos',
+  },
+
+  /** Prefix for every localStorage key so this app never collides with sibling apps on the same origin. */
+  storagePrefix: 'bbg-',
+
+  /** Landing page headline; one is picked at random per visit. */
+  greetings: [
+    'Beck vs. Math. Round 1. GO!',
+    'Beck: 1, Homework: 0',
+    'Welcome back, Beck! Time to pump up that brain.',
+    'Stretch those brain muscles, Beck!',
+    'Armor up, Beck. The numbers are waiting.',
+    'No sweat, Beck. Just reps.',
+    'Dillo says: let’s lift some numbers!',
+    'Your brain called. It wants a workout.',
+    'Ready to crunch some numbers, Beck?',
+    'Brains are muscles. Let’s flex, Beck!',
+    'Tough shell. Tougher brain. Let’s go!',
+    'Beck is in the building!',
+    'Warm up those brain cells, Beck.',
+    'Time to multiply your muscles!',
+    'Go Armadillos! Go Beck!',
+    'Math reps make strong brains.',
+    'Hey Beck! Dillo saved you a spot.',
+    'Let’s roll, Beck. Armadillo style.',
+    'Beck vs. Fractions. Rematch time!',
+    'Today’s plan: get smarter. Easy.',
+  ],
+
+  /** Shown in the feedback banner after a correct answer. */
+  correctMessages: [
+    'Nailed it, Beck!',
+    'Beck: 1, Math: 0',
+    'Beast mode: ON.',
+    'Math muscles growing! 💪',
+    'Dillo is doing a happy roll!',
+    'Crushed it!',
+    'Clean rep. Next!',
+    'You’re on a roll, armadillo style!',
+    'Strong brain alert!',
+    'That answer lifted heavy!',
+    'Correct-a-mundo!',
+    'Yes! Brain gains!',
+    'Big brain energy, Beck!',
+    'Armor-zing work!',
+    'Perfect form, Beck!',
+    'Swish! Nothing but numbers.',
+    'You made that look easy.',
+    'Ka-ching! Rep counted.',
+    'The numbers never stood a chance.',
+    'Flex! That was right.',
+  ],
+
+  /** Shown in the feedback banner after a wrong answer. Always kind. */
+  wrongMessages: [
+    'Close! Even champs miss a rep.',
+    'No worries. Shake it off, Beck!',
+    'Tough one! Let’s check the answer.',
+    'Missed rep. You’ll get the next one.',
+    'That’s okay. Mistakes make brains stronger.',
+    'Roll with it! Look at the answer below.',
+    'Oops! Dillo trips sometimes too.',
+    'Not this time. The next rep is yours!',
+    'Every athlete misses. Keep lifting!',
+    'Good try! Let’s see how it works.',
+    'Hmm, not quite. Take a peek below.',
+    'Almost! Your brain is still warming up.',
+    'Keep your shell up, Beck. You’ve got this.',
+    'Wrong answer, right attitude. Next!',
+    'Hard reps grow brains. Keep going!',
+  ],
+
+  /** End-of-session messages by score band. */
+  sessionComplete: {
+    perfect: [
+      'Perfect set! Beck: 10, Math: 0.',
+      'Flawless! Dillo is speechless.',
+      '10 for 10. Somebody call the record book!',
+      'Perfect set. Is your brain made of steel?',
+    ],
+    good: [
+      'Strong set, Beck! Almost perfect.',
+      'Huge gains today!',
+      'That brain is getting buff!',
+      'Great workout! Dillo approves.',
+    ],
+    mid: [
+      'Solid workout! A few more reps and you’ll own this.',
+      'Good sweat, Beck. Run it back for a PR?',
+      'Getting stronger every set!',
+    ],
+    rough: [
+      'Tough workout! That’s how muscles grow.',
+      'Heavy set today. Try Warm-Up and build back up!',
+      'Every champ has hard days. Roll with it!',
+      'Shake it off, Beck. The next set is yours.',
+    ],
+  },
+
+  difficultyLabels: {
+    easy: 'Warm-Up',
+    medium: 'Workout',
+    hard: 'Beast Mode',
+  } satisfies Record<Difficulty, string>,
+
+  /** Gym "station" names for each TEKS strand id. The official strand name shows underneath. */
+  stations: {
+    1: 'Number Crunch',
+    2: 'Pattern Press',
+    3: 'Shape Up',
+    4: 'Graph Gains',
+    5: 'Money Muscles',
+  } as Record<number, string>,
+
+  /** Hint shown above the answer box, by answer format. */
+  answerFormatHints: {
+    integer: 'Type a whole number.',
+    decimal: 'Type a decimal, like 3.5',
+    fraction: 'Type a fraction, like 3/4 or 1 3/4',
+    expression: 'Type an expression, like 4 x 6',
+    coordinate: 'Type a point, like (2, 3)',
+    inequality: 'Type an inequality, like x > 5',
+    money: 'Type a money amount, like 12.50',
+    'multiple-choice': 'Tap your answer, then hit Check.',
+  } as Partial<Record<AnswerFormat, string>>,
+
+  ui: {
+    navHome: 'Gym',
+    navHistory: 'Workout Log',
+    navWeakSpots: 'Spot Me',
+    navLabel: 'Main',
+    homeLinkLabel: "Beck's Brain Gym home",
+    allStrands: 'All stations',
+    stationsTitle: 'Pick a station',
+    strandNotFound: 'Hmm, that station isn’t in this gym.',
+    teksLabel: 'TEKS',
+    topicCount: (practiced: number, total: number) => `${practiced} of ${total} moves practiced`,
+    stationSoon: 'Dillo is still setting up this station.',
+    topicGo: 'Go',
+    topicSoon: 'Soon',
+    answerPlaceholder: 'Your answer',
+    answerAriaLabel: 'Your answer',
+    submitLabel: 'Check',
+    choicesGroupLabel: 'Answer choices',
+    /** Keyboard tip under the answer buttons (shown only with a mouse/keyboard), e.g. "A, B, C, or D". */
+    choiceKeysTip: (letters: string) => `Tip: press ${letters} on your keyboard.`,
+    hintButton: 'Need a spot?',
+    hintTitle: 'Dillo spots you:',
+    nextLabel: 'Next rep',
+    finishLabel: 'Finish set',
+    restartLabel: 'Another set',
+    backToStation: 'Back to station',
+    repProgress: (n: number, total: number) => `Rep ${n} of ${total}`,
+    repStatus: { correct: 'right', wrong: 'missed', current: 'now', todo: 'not done yet' },
+    onFire: (n: number) => `${n} in a row. On fire! 🔥`,
+    youSaid: 'You said',
+    answerWas: 'Answer:',
+    sessionCompleteTitle: 'Set complete!',
+    newPr: 'New PR!',
+    prLabel: (best: number, total: number) => `Your PR here: ${best}/${total}`,
+    checkWorkTitle: 'How it works',
+    comingSoon: 'Dillo is still building this one. Check back soon!',
+    noProblemsAtDifficulty: 'No reps at this level yet. Try another one.',
+    difficultyGroupLabel: 'How heavy?',
+    heroWorkouts: (n: number) => (n === 1 ? '1 workout done' : `${n} workouts done`),
+    heroStreak: (n: number) => `${n}-day streak 🔥`,
+    heroContinue: 'Keep going:',
+    historyTitle: 'Workout Log',
+    historyEmpty: 'No workouts yet.',
+    historyEmptyCta: 'Hit the gym!',
+    historyCols: { date: 'Date', topic: 'Move', level: 'Level', score: 'Score', accuracy: 'Right' },
+    weakSpotsTitle: 'Spot Me',
+    weakSpotsIntro: 'These moves need a spotter. A few more reps will make them strong.',
+    weakSpotsEmpty: 'Nothing to spot yet!',
+    weakSpotsEmptySub: 'Do a few workouts. Tricky moves will show up here.',
+    weakSpotsCta: 'Practice',
+    weakSpotsStats: (errors: number, seen: number) => `Missed ${errors} of ${seen}`,
+    printLabel: 'Print',
+    printWorksheetLabel: 'Print a worksheet',
+    printNotAvailable: (code: string) => `No problems for ${code} yet.`,
+    printName: 'Name:',
+    printDate: 'Date:',
+    printProblems: (n: number) => `${n} problems`,
+    answerKeyTitle: 'Answer Key',
+    backToPractice: 'Back to practice',
+    footer: 'Go Armadillos! Built for Beck at Anderson Mill.',
+  },
+
+  /** "What we're doing in class" copy. Module data and dates live in src/data/pacing.ts. */
+  pacing: {
+    eyebrow: 'This week in class',
+    eyebrowBeforeYear: 'First up in 4th grade',
+    eyebrowBreak: { winter: 'After winter break', spring: 'After spring break' } satisfies Record<BreakId, string>,
+    moduleLabel: (n: number) => `Module ${n}`,
+    wrappingUp: 'Wrapping up',
+    /** One short line per module id. */
+    moduleBlurbs: {
+      1: 'Giant numbers, rounding, and adding and subtracting big stuff.',
+      2: 'Inches, liters, grams: which unit is bigger, and how to switch.',
+      3: 'Multiply and divide bigger numbers, leftovers and all.',
+      4: 'Lines, angles, protractors, and sorting shapes.',
+      5: 'Equal fractions, comparing them, adding them up. Plus dot plots!',
+      6: 'Tenths, hundredths, money, and smart ways to use cash.',
+      7: 'Measure, convert, multiply. Then warm up for STAAR!',
+    } as Record<number, string>,
+    quickStartLabel: 'Warm up on what your class is lifting:',
+    showMore: (n: number) => `Show ${n} more`,
+    showFewer: 'Show fewer',
+    upNext: 'Up next:',
+    startsAround: (date: Date) =>
+      `around ${date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`,
+    footnote: 'Based on the Round Rock ISD calendar',
+    badgeNow: 'In class now',
+    badgeNext: 'Coming up',
+  },
+}
+
+export type Brand = typeof brand
+
+/** Pick a random item from a message array. */
+export function pick<T>(arr: readonly T[]): T {
+  return arr[Math.floor(Math.random() * arr.length)]
+}
+
+/** Namespaced localStorage key, e.g. storageKey('progress') -> 'bbg-progress'. */
+export function storageKey(name: string): string {
+  return `${brand.storagePrefix}${name}`
+}
