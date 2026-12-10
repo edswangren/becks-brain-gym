@@ -27,8 +27,11 @@ type SessionProblem = GeneratedProblem & { templateId: string }
 function generateProblems(teksCode: string, difficulty: Difficulty): SessionProblem[] {
   const templates = getTemplatesForTeks(teksCode, difficulty)
   if (templates.length === 0) return []
-  return Array.from({ length: TOTAL_PROBLEMS }, () => {
-    const template = templates[Math.floor(Math.random() * templates.length)]
+  // E2E build only: deal templates in registry order so the first N reps cover all N templates once
+  // (e2e/practice-all.spec.ts relies on it). Values inside each template stay random.
+  const roundRobin = import.meta.env.MODE === 'test'
+  return Array.from({ length: TOTAL_PROBLEMS }, (_, i) => {
+    const template = roundRobin ? templates[i % templates.length] : templates[Math.floor(Math.random() * templates.length)]
     return { ...template.generate(), templateId: template.id }
   })
 }
@@ -260,7 +263,7 @@ function PracticeSession({ teksCode, difficulty, onDifficultyChange }: SessionPr
     return n
   })()
 
-  // E2E-only hook (e2e/helpers.ts reads it to answer correctly). MODE is replaced at build time, so the
+  // E2E-only hook (e2e/fixtures.ts reads it to answer correctly). MODE is replaced at build time, so the
   // production bundle folds this to `undefined` and ships no answer data in the DOM.
   const testHook = import.meta.env.MODE === 'test'
     ? {

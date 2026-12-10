@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "build:e2e": "tsc -b && vite build --mode test --outDir dist-e2e",
+    "build:e2e": "vite build --mode test --outDir dist-e2e",
     "e2e": "playwright test",
     "e2e:headed": "playwright test --headed --project=desktop-chromium",
     "e2e:ui": "playwright test --ui",

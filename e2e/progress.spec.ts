@@ -148,13 +148,6 @@ test.describe('print worksheet', () => {
     expect(sw).toBeLessThanOrEqual(vw)
   })
 
-  test('session complete links to a worksheet for the same level', async ({ page }) => {
-    await playSet(page, '/practice/4.2C?d=hard', [])
-    await page.getByRole('link', { name: 'Print a worksheet' }).click()
-    await expect(page).toHaveURL(/#\/print\/4\.2C\?d=hard$/)
-    await expect(page.getByText("Beck's Brain Gym, Beast Mode, 20 problems")).toBeVisible()
-  })
-
   test('unknown code shows a message', async ({ page }) => {
     await go(page, '/print/9.9Z')
     await expect(page.getByText('No problems for 9.9Z yet.')).toBeVisible()

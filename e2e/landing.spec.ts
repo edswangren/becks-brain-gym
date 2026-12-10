@@ -74,10 +74,11 @@ test('unknown TEKS code shows coming soon', async ({ page }) => {
   await expect(page.getByText('Volt is still building this one')).toBeVisible()
 })
 
-for (const strand of strands) {
-  test(`strand ${strand.id} lists all ${strand.standards.length} standards`, async ({ page }) => {
-    await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
-    await go(page, '/')
+test('every station lists all its standards, and rows open practice', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))
+  await go(page, '/')
+  for (const strand of strands) {
+    await page.getByRole('navigation', { name: 'Main' }).filter({ visible: true }).getByRole('link', { name: 'Gym' }).click()
     await page.locator(`a[href="#/strand/${strand.id}"]`).click()
     await expect(page).toHaveURL(new RegExp(`#/strand/${strand.id}$`))
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -88,14 +89,14 @@ for (const strand of strands) {
     }
     await expect(page.locator('main li')).toHaveCount(strand.standards.length)
     await expectNoHorizontalOverflow(page, `on strand ${strand.id}`)
+  }
 
-    // Rows are fully clickable.
-    const first = strand.standards[0]
-    await page.locator(`a[href="#/practice/${first.code}"]`).click()
-    await expect(page).toHaveURL(new RegExp(`#/practice/${first.code.replace('.', '\\.')}$`))
-    await expect(page.getByText('Rep 1 of 10')).toBeVisible()
-  })
-}
+  // Rows are fully clickable (still on the last station).
+  const row = strands[strands.length - 1].standards[0]
+  await page.locator(`a[href="#/practice/${row.code}"]`).click()
+  await expect(page).toHaveURL(new RegExp(`#/practice/${row.code.replace('.', '\\.')}$`))
+  await expect(page.getByText('Rep 1 of 10')).toBeVisible()
+})
 
 test('pacing badges on 2026-12-09', async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 9, 10, 0, 0))

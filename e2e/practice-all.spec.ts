@@ -1,10 +1,13 @@
 /**
- * Every TEKS standard x every difficulty: play a full 10-rep set, checking each rep renders cleanly
- * (no console errors, figures visible and within the viewport, no sideways scroll, answer UI present,
- * no leaked "undefined"/"NaN" text, the right answer is a choice and is accepted when typed).
- * Problems are random, so each run samples different templates; run it a few times for more coverage.
+ * Every template, once, on a phone: each rep renders cleanly (no console errors, figures visible and
+ * within the viewport, no sideways scroll, answer UI present, no leaked "undefined"/"NaN" text, the
+ * right answer is a choice and is accepted). The e2e build deals templates round-robin (see
+ * generateProblems), so the first N reps of a set are that level's N templates. Values stay random.
+ * Content checks across many generations live in src/__tests__/templates.test.ts; this is the
+ * rendering pass. Runs on one phone project only (playwright.config.ts).
  */
 import { strands } from '../src/data/teks-catalog'
+import { getTemplatesForTeks } from '../src/templates/registry'
 import {
   test,
   expect,
@@ -35,14 +38,17 @@ const codes = strands.flatMap((s) => s.standards.map((st) => st.code))
 
 for (const code of codes) {
   for (const d of DIFFICULTIES) {
-    test(`${code} ${d}: full set renders cleanly`, async ({ page }) => {
+    const ids = getTemplatesForTeks(code, d).map((t) => t.id)
+    if (ids.length === 0) continue
+    test(`${code} ${d}: every template renders cleanly`, async ({ page }) => {
       await go(page, `/practice/${code}?d=${d}`)
       await expect(page.getByRole('group', { name: 'How heavy?' }).getByRole('button', { pressed: true })).toHaveCount(1)
 
-      for (let rep = 1; rep <= TOTAL_REPS; rep++) {
+      for (let rep = 1; rep <= ids.length; rep++) {
         const where = `(${code} ${d}, rep ${rep})`
         await expect(page.getByText(`Rep ${rep} of ${TOTAL_REPS}`)).toBeVisible()
         const p = await currentProblem(page)
+        expect(p.templateId, `round-robin order ${where}`).toBe(ids[rep - 1])
         const known = KNOWN_TEMPLATE_ISSUES[p.templateId]
         const ctx = `${where} template ${p.templateId}`
 
@@ -98,8 +104,6 @@ for (const code of codes) {
         await expectNoHorizontalOverflow(page, `${ctx} after feedback`)
         await nextButton(page).click()
       }
-
-      await expect(page.getByRole('heading', { name: 'Set complete!' })).toBeVisible()
     })
   }
 }

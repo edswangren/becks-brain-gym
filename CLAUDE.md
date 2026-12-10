@@ -14,7 +14,7 @@ npx vitest run -t "4.7"                       # tests whose name contains 4.7
 npm run lint                                  # eslint
 npm run build                                 # tsc -b && vite build -> dist/ (also the typecheck)
 npm run preview                               # serve dist/ at http://localhost:4173/becks-brain-gym/
-npm run e2e                                   # Playwright, all projects (desktop + mobile Chromium, mobile WebKit)
+npm run e2e                                   # Playwright, both projects (desktop Chromium, iPhone WebKit), about 1.5 min
 npm run e2e -- e2e/landing.spec.ts --project=desktop-chromium   # one spec, one browser
 npm run e2e:headed                            # watch it run; e2e:ui and e2e:report also exist
 npx playwright install chromium webkit        # once per machine, if browsers are missing
@@ -40,12 +40,13 @@ Same as Max's app: each TEKS student expectation (e.g. 4.3D) has randomized prob
 - GitHub Pages: the site lives under `/becks-brain-gym/`, so `vite.config.ts` has `base: '/becks-brain-gym/'`; it must match the repo name. The app uses `createHashRouter` on purpose. Pages has no SPA fallback, so `BrowserRouter` deep links would 404. Links use router paths (`/practice/4.2A`); never hardcode the base path.
 - Tailwind v4 only sees literal class names. Build them from a lookup like `strand-styles.ts`, not `` `bg-strand-${id}` ``.
 - `npm run build` runs `tsc -b` with `noUnusedLocals`; an unused import fails the build (and CI) even when tests pass.
-- Unit tests are only `src/**/*.test.{ts,tsx}` (the `test.include` in `vite.config.ts`). Playwright specs live in `e2e/`. E2E builds its own bundle with `--mode test` into `dist-e2e/` and serves it on port 4317. In that mode only, `PracticeSession` exposes the answer as `data-test-*` attributes for the specs. Keep that hook behind `import.meta.env.MODE === 'test'`.
+- Unit tests are only `src/**/*.test.{ts,tsx}` (the `test.include` in `vite.config.ts`). Playwright specs live in `e2e/`. E2E builds its own bundle with `--mode test` into `dist-e2e/` and serves it on port 4317 (`E2E_PORT=4337 npm run e2e` if another session holds it). In that mode only, `PracticeSession` exposes the answer as `data-test-*` attributes and deals templates round-robin instead of at random. Keep both behind `import.meta.env.MODE === 'test'`.
 
 ## Testing
 
 - `src/__tests__/templates.test.ts` covers every registered template on its own: 50 generations each, the correct answer passes `checkAnswer`, the multiple-choice contract, well-formed SVG, `strand`/`teksCode` matching the catalog, and an easy template for every code. New templates need no harness edits. Put template-specific checks in a `teks-*.test.ts` file.
-- `e2e/practice-all.spec.ts` plays a full set for every catalog code at every difficulty, on phone and desktop: figures fit, no sideways scroll, and the right answer is accepted. It also covers new templates automatically. Its known-issues list holds template ids the content work still owes fixes; remove an entry when you fix that template.
+- `e2e/practice-all.spec.ts` plays every registered template once, on the phone project only: figures fit, no sideways scroll, no leaked text, and the right answer is accepted. It also covers new templates automatically. Its known-issues list holds template ids the content work still owes fixes; remove an entry when you fix that template.
+- Playwright projects: `desktop-chromium` and `mobile-webkit` (iPhone 13). Everything except `practice-all` and `tap-targets` (phone only) runs on both; keyboard tests are desktop only.
 - Before pushing, all four pass: `npm test`, `npm run lint`, `npm run build`, `npm run e2e`.
 - CI (`.github/workflows/deploy.yml`) runs `npm ci`, `npx vitest run`, and `npm run build` on every push to `main`. A failure blocks the deploy. E2E runs only locally.
 - Check UI changes yourself in a browser at phone width (375px) and desktop. Don't ask the parent to verify.

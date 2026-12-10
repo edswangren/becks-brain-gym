@@ -1,11 +1,10 @@
-/** Mobile only: primary controls are at least 44x44 CSS px (WCAG 2.5.5 / Apple HIG). */
+/** Phone only (playwright.config.ts): primary controls are at least 44x44 CSS px (WCAG 2.5.5 / Apple HIG). */
 import type { Locator, Page } from '@playwright/test'
 import { test, expect, go, answer, clearStorageOnLoad, nextButton, settle, TOTAL_REPS } from './fixtures'
 
 const MIN = 44
 
-test.beforeEach(async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'tap targets are checked on the mobile projects')
+test.beforeEach(async ({ page }) => {
   await clearStorageOnLoad(page)
 })
 
@@ -57,24 +56,17 @@ test('practice: tiny choices (>, <, =)', async ({ page }) => {
   await expectTappable(page.getByRole('group', { name: 'Answer choices' }).getByRole('button'), 'tiny choice')
 })
 
-test('practice: typed answer and session complete', async ({ page }) => {
+test('practice: typed answer, session complete, workout log, and spot me', async ({ page }) => {
   await go(page, '/practice/4.4D?d=easy')
   await expectTappable(page.getByRole('textbox', { name: 'Your answer' }), 'answer box')
   await expectTappable(page.getByRole('button', { name: 'Check' }), 'check')
-  for (let rep = 1; rep <= TOTAL_REPS; rep++) {
-    await answer(page, true)
-    await nextButton(page).click()
-  }
-  await expect(page.getByRole('heading', { name: 'Set complete!' })).toBeVisible()
-  await expectTappable(page.locator('main a, main button'), 'complete control')
-})
-
-test('workout log and spot me', async ({ page }) => {
-  await go(page, '/practice/4.4D?d=easy')
+  // Miss a few so Spot Me has entries.
   for (let rep = 1; rep <= TOTAL_REPS; rep++) {
     await answer(page, rep > 5)
     await nextButton(page).click()
   }
+  await expect(page.getByRole('heading', { name: 'Set complete!' })).toBeVisible()
+  await expectTappable(page.locator('main a, main button'), 'complete control')
   await go(page, '/history')
   await expectTappable(page.locator('main a'), 'log link')
   await go(page, '/weak-spots')

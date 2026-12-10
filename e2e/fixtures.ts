@@ -20,6 +20,8 @@ export const test = base.extend<{ allowConsoleErrors: boolean; consoleErrors: st
         if (msg.type() !== 'error' && msg.type() !== 'warning') return
         // Web fonts are external (Google Fonts); a network hiccup there is not an app bug.
         if (/fonts\.(googleapis|gstatic)\.com/.test(msg.location().url)) return
+        // WebKit's resource hint when a preloaded lazy chunk sits unused for a few seconds (slow machine).
+        if (/was preloaded using link preload but not used/.test(msg.text())) return
         errors.push(`console.${msg.type()}: ${msg.text()}`)
       })
       page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`))

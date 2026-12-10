@@ -68,10 +68,10 @@ Read every sample and check each item:
 Figures and long stems need a visual check on a phone-sized screen.
 
 ```bash
-npm run e2e -- e2e/practice-all.spec.ts -g "4.3D"   # full sets at every level, phone + desktop: figures fit, no overflow, answers accepted
+npm run e2e -- e2e/practice-all.spec.ts -g "4.3D"   # each template once at every level, on the phone: figures fit, no overflow, answers accepted
 ```
 
-The problems are random, so run it two or three times for a new template. If you fixed a template listed in the spec's known-issues map, remove its entry. For a look by eye, run `npm run dev` and open `http://localhost:5173/becks-brain-gym/#/practice/4.3D?d=hard` at 375px wide. Also check the printed worksheet at `#/print/4.3D?d=hard&n=20`.
+Values are random and each template plays once per run, so run it two or three times for a new template. If you fixed a template listed in the spec's known-issues map, remove its entry. For a look by eye, run `npm run dev` and open `http://localhost:5173/becks-brain-gym/#/practice/4.3D?d=hard` at 375px wide. Also check the printed worksheet at `#/print/4.3D?d=hard&n=20`.
 
 ## 6. Finish
 
